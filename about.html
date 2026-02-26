@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Utsab Aura Bangladesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        festive: {
+                            red: '#991b1b',
+                            gold: '#d97706',
+                            green: '#065f46',
+                            cream: '#fffbeb',
+                            dark: '#1c1917',
+                            slate: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fffbeb; }
+        ::-webkit-scrollbar-thumb { background: #991b1b; border-radius: 4px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Timeline Transitions */
+        .timeline-content { display: none; animation: slideUp 0.5s ease; }
+        .timeline-content.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Modal Transitions */
+        .bio-modal { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .bio-modal.active { opacity: 1; pointer-events: auto; }
+        .bio-content { transform: scale(0.95); transition: transform 0.3s ease; }
+        .bio-modal.active .bio-content { transform: scale(1); }
+    </style>
+</head>
+<body class="bg-festive-cream text-festive-dark font-sans pb-24 selection:bg-festive-red selection:text-white">
+
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-xl border border-gray-200 shadow-2xl rounded-full px-4 py-3 z-50 flex items-center gap-2 md:gap-6 w-[95%] md:w-auto overflow-x-auto hide-scrollbar">
+        <a href="index.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Home</span>
+        </a>
+        <a href="weddings.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-ring text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Weddings</span>
+        </a>
+        <a href="corporate.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-briefcase text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Corporate</span>
+        </a>
+        <a href="social.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-champagne-glasses text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Social</span>
+        </a>
+        <a href="venues.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-map-location-dot text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Venues</span>
+        </a>
+        <a href="gallery.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-image text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Gallery</span>
+        </a>
+        <a href="packages.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-tags text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Packages</span>
+        </a>
+        <a href="about.html" class="flex flex-col items-center p-2 text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-users text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">About</span>
+        </a>
+        <a href="contact.html" class="flex flex-col items-center p-2 bg-festive-red text-white rounded-full hover:bg-festive-dark transition-colors min-w-[60px]">
+            <i class="fa-solid fa-paper-plane text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Book</span>
+        </a>
+    </nav>
+
+    <div id="bioModal" class="bio-modal fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bio-content bg-white rounded-[2rem] w-full max-w-2xl overflow-hidden shadow-2xl relative">
+            <button onclick="closeBio()" class="absolute top-4 right-4 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-festive-red hover:text-white transition z-10"><i class="fa-solid fa-xmark"></i></button>
+            <div class="flex flex-col md:flex-row h-full">
+                <div class="md:w-2/5 h-64 md:h-auto">
+                    <img id="modalImg" src="" class="w-full h-full object-cover" alt="Profile">
+                </div>
+                <div class="md:w-3/5 p-8 flex flex-col justify-center">
+                    <span id="modalRole" class="text-festive-gold font-bold uppercase tracking-widest text-xs mb-2"></span>
+                    <h3 id="modalName" class="text-3xl font-serif text-festive-dark mb-4"></h3>
+                    <p id="modalDesc" class="text-gray-600 text-sm leading-relaxed mb-6"></p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:text-festive-red transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:text-festive-red transition"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="relative pt-24 pb-16 px-6 max-w-5xl mx-auto text-center">
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-[800px] h-[400px] bg-festive-red/5 rounded-full blur-[100px] -z-10"></div>
+        <span class="text-festive-red font-bold tracking-[0.2em] uppercase text-sm mb-4 block">The Utsab Aura Story</span>
+        <h1 class="text-5xl md:text-7xl font-serif text-festive-dark mb-6 leading-tight">Architects of <br><span class="italic text-festive-gold">Unforgettable Memories.</span></h1>
+        <p class="text-gray-600 text-lg md:text-xl mb-12 leading-relaxed max-w-3xl mx-auto">We are more than event planners. We are a collective of designers, engineers, and dreamers dedicated to elevating the standard of celebrations across Bangladesh.</p>
+        <div class="w-full h-[400px] rounded-[3rem] overflow-hidden shadow-2xl relative">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1200" class="w-full h-full object-cover" alt="Team Setup">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur px-8 py-3 rounded-full shadow-lg">
+                <p class="font-serif font-bold text-festive-dark tracking-widest">EST. 2020 • DHAKA, BD</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+            <div class="bg-gray-50 rounded-[2rem] p-10 md:p-16 border border-gray-100 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-festive-gold/10 rounded-bl-[100px] transition-transform group-hover:scale-110"></div>
+                <i class="fa-solid fa-bullseye text-4xl text-festive-gold mb-6 relative z-10"></i>
+                <h3 class="text-3xl font-serif text-festive-dark mb-4 relative z-10">Our Mission</h3>
+                <p class="text-gray-600 leading-relaxed relative z-10">To flawlessly execute complex, high-stakes events by merging traditional Bengali warmth with world-class technical precision. We exist to remove the anxiety from celebration.</p>
+            </div>
+            <div class="bg-festive-dark rounded-[2rem] p-10 md:p-16 border border-white/10 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-32 h-32 bg-festive-red/20 rounded-br-[100px] transition-transform group-hover:scale-110"></div>
+                <i class="fa-solid fa-eye text-4xl text-festive-red mb-6 relative z-10"></i>
+                <h3 class="text-3xl font-serif text-white mb-4 relative z-10">Our Vision</h3>
+                <p class="text-gray-300 leading-relaxed relative z-10">To become the undisputed premier event management agency in South Asia, recognized for our innovative designs, unbreakable logistics, and unmatched client trust.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif text-festive-dark mb-4">Meet the Visionaries</h2>
+                <p class="text-gray-600">The core minds driving Utsab Aura forward.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="group cursor-pointer text-center" onclick="openBio('Mujahid Raj', 'Founder & CEO', 'With a deep passion for web development, system architecture, and project management, Raj built Utsab Aura to digitize and streamline the chaotic event industry in BD. He oversees the grand vision and client relations.', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400')">
+                    <div class="w-48 h-48 mx-auto rounded-full overflow-hidden mb-6 shadow-xl border-4 border-white group-hover:border-festive-red transition-colors">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Raj">
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-festive-dark mb-1">Mujahid Raj</h3>
+                    <p class="text-festive-red font-bold text-sm uppercase tracking-widest">Founder & CEO</p>
+                </div>
+
+                <div class="group cursor-pointer text-center" onclick="openBio('Fidbi Hasan', 'Head of Operations', 'Fidbi is the logistical backbone of the agency. From vendor negotiations to ensuring the Kacchi is served hot and on time, his ground-level operational expertise ensures zero-failure execution.', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400')">
+                    <div class="w-48 h-48 mx-auto rounded-full overflow-hidden mb-6 shadow-xl border-4 border-white group-hover:border-festive-red transition-colors">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Fidbi">
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-festive-dark mb-1">Fidbi Hasan</h3>
+                    <p class="text-festive-red font-bold text-sm uppercase tracking-widest">Head of Operations</p>
+                </div>
+
+                <div class="group cursor-pointer text-center" onclick="openBio('Asmaul Husna Mayad', 'Creative Lead (UI/UX & Decor)', 'Blending digital UI/UX principles with physical stage design, Asmaul brings a unique aesthetic to every event. She designs the 3D mockups and oversees the florists to ensure the physical setup perfectly matches the digital promise.', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400')">
+                    <div class="w-48 h-48 mx-auto rounded-full overflow-hidden mb-6 shadow-xl border-4 border-white group-hover:border-festive-red transition-colors">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Asmaul">
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-festive-dark mb-1">Asmaul Husna</h3>
+                    <p class="text-festive-red font-bold text-sm uppercase tracking-widest">Creative Lead</p>
+                </div>
+
+                <div class="group cursor-pointer text-center" onclick="openBio('Alin Das', 'Head of Production & AV', 'Alin handles the heavy lifting. Managing power loads, LED screens, sound arrays, and the carpentry team, he turns Asmaul\'s designs and Raj\'s visions into physical reality overnight.', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400')">
+                    <div class="w-48 h-48 mx-auto rounded-full overflow-hidden mb-6 shadow-xl border-4 border-white group-hover:border-festive-red transition-colors">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Alin">
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-festive-dark mb-1">Alin Das</h3>
+                    <p class="text-festive-red font-bold text-sm uppercase tracking-widest">Head of Production</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-y border-gray-200">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-center mb-16 text-festive-dark">Our Journey</h2>
+            
+            <div class="flex justify-between items-center relative mb-12">
+                <div class="absolute left-0 top-1/2 transform -translate-y-1/2 w-full h-1 bg-gray-200 -z-10"></div>
+                <button onclick="showTimeline(2020)" class="tl-btn active w-14 h-14 rounded-full bg-festive-red text-white font-bold shadow-lg transition-all focus:outline-none ring-4 ring-white">20</button>
+                <button onclick="showTimeline(2022)" class="tl-btn w-14 h-14 rounded-full bg-gray-200 text-gray-600 font-bold hover:bg-festive-red hover:text-white transition-all focus:outline-none ring-4 ring-white">22</button>
+                <button onclick="showTimeline(2024)" class="tl-btn w-14 h-14 rounded-full bg-gray-200 text-gray-600 font-bold hover:bg-festive-red hover:text-white transition-all focus:outline-none ring-4 ring-white">24</button>
+                <button onclick="showTimeline(2026)" class="tl-btn w-14 h-14 rounded-full bg-gray-200 text-gray-600 font-bold hover:bg-festive-red hover:text-white transition-all focus:outline-none ring-4 ring-white">26</button>
+            </div>
+
+            <div class="bg-gray-50 rounded-[2rem] p-8 md:p-12 border border-gray-100 min-h-[250px] shadow-inner relative">
+                <div id="tl-2020" class="timeline-content active text-center">
+                    <span class="text-festive-gold font-bold text-xl mb-2 block">2020: The Inception</span>
+                    <h3 class="text-3xl font-serif mb-4 text-festive-dark">A Digital Approach to Events</h3>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Founded by Raj, Utsab Aura started with a simple idea: bringing tech-driven project management to the disorganized local event industry. We started by organizing small private birthdays in Dhaka.</p>
+                </div>
+                <div id="tl-2022" class="timeline-content text-center">
+                    <span class="text-festive-gold font-bold text-xl mb-2 block">2022: The First Big Break</span>
+                    <h3 class="text-3xl font-serif mb-4 text-festive-dark">Scaling to Mega-Weddings</h3>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Our breakthrough year. We successfully executed a 3,000-guest royal wedding at ICCB, putting us on the map. Fidbi and Asmaul joined the leadership to handle the rapid expansion.</p>
+                </div>
+                <div id="tl-2024" class="timeline-content text-center">
+                    <span class="text-festive-gold font-bold text-xl mb-2 block">2024: Corporate Expansion</span>
+                    <h3 class="text-3xl font-serif mb-4 text-festive-dark">Entering the B2B Sector</h3>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Recognizing the need for strict, professional execution, we launched our Corporate division. Alin took over AV production, allowing us to manage massive AGMs and product launches in-house.</p>
+                </div>
+                <div id="tl-2026" class="timeline-content text-center">
+                    <span class="text-festive-gold font-bold text-xl mb-2 block">2026: Present Day</span>
+                    <h3 class="text-3xl font-serif mb-4 text-festive-dark">The Premier Agency</h3>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Today, Utsab Aura is synonymous with flawless execution in Bangladesh. With over 500+ events executed and a dedicated warehouse for inventory, we continue to set the gold standard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-dark text-white text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-sm font-bold uppercase tracking-widest text-festive-gold mb-4">Our Core Values</h2>
+            
+            <div class="h-40 flex items-center justify-center mb-8">
+                <h3 id="valueTitle" class="text-5xl md:text-6xl font-serif transition-opacity duration-500">Uncompromising Quality.</h3>
+            </div>
+            
+            <div class="flex justify-center gap-4">
+                <button onclick="setValue(0)" class="val-dot w-3 h-3 rounded-full bg-festive-gold transition-all"></button>
+                <button onclick="setValue(1)" class="val-dot w-3 h-3 rounded-full bg-white/30 hover:bg-white/70 transition-all"></button>
+                <button onclick="setValue(2)" class="val-dot w-3 h-3 rounded-full bg-white/30 hover:bg-white/70 transition-all"></button>
+                <button onclick="setValue(3)" class="val-dot w-3 h-3 rounded-full bg-white/30 hover:bg-white/70 transition-all"></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row-reverse items-center gap-12 px-6">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1000" class="rounded-[2rem] shadow-xl w-full h-[400px] object-cover" alt="Warehouse">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-festive-red font-bold uppercase tracking-widest mb-2">Our Infrastructure</h3>
+                <h2 class="text-4xl font-serif mb-6 text-festive-dark">We own our inventory.</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">Unlike brokers who outsource everything, Utsab Aura owns a 10,000 sq ft warehouse in Badda, Dhaka. We house our own structural trusses, artificial florals, custom furniture, and AV gear.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                        <h4 class="font-bold text-festive-dark text-2xl mb-1">10k+</h4>
+                        <p class="text-xs text-gray-500 uppercase font-bold">Sq Ft Storage</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                        <h4 class="font-bold text-festive-dark text-2xl mb-1">200+</h4>
+                        <p class="text-xs text-gray-500 uppercase font-bold">In-house Staff</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-festive-cream border-y border-festive-gold/20 overflow-hidden">
+        <h3 class="text-center text-gray-500 text-sm uppercase tracking-[0.2em] mb-8 font-bold">Our Trusted Network Partners</h3>
+        <div class="flex space-x-12 animate-[marquee_20s_linear_infinite] whitespace-nowrap items-center px-4">
+            <span class="text-2xl font-serif font-bold text-gray-400">Iqbal Catering</span>
+            <span class="text-gray-300">•</span>
+            <span class="text-2xl font-sans font-bold text-gray-400">Kazi Riasat Photography</span>
+            <span class="text-gray-300">•</span>
+            <span class="text-2xl font-serif font-bold text-gray-400">Persona Makeover</span>
+            <span class="text-gray-300">•</span>
+            <span class="text-2xl font-sans font-bold text-gray-400">ShadaKalo</span>
+            <span class="text-gray-300">•</span>
+            <span class="text-2xl font-serif font-bold text-gray-400">Iqbal Catering</span>
+            <span class="text-gray-300">•</span>
+            <span class="text-2xl font-sans font-bold text-gray-400">Kazi Riasat Photography</span>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white text-center px-6">
+        <h2 class="text-4xl font-serif mb-16 text-festive-dark">Industry Recognition</h2>
+        <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+            <div class="w-48">
+                <i class="fa-solid fa-trophy text-5xl text-festive-gold mb-4"></i>
+                <h4 class="font-bold text-festive-dark">Best Event Startup BD</h4>
+                <p class="text-xs text-gray-500 mt-2">Awarded 2023</p>
+            </div>
+            <div class="w-48">
+                <i class="fa-solid fa-medal text-5xl text-festive-gold mb-4"></i>
+                <h4 class="font-bold text-festive-dark">Excellence in Corporate Execution</h4>
+                <p class="text-xs text-gray-500 mt-2">Brand Forum 2025</p>
+            </div>
+            <div class="w-48">
+                <i class="fa-solid fa-star text-5xl text-festive-gold mb-4"></i>
+                <h4 class="font-bold text-festive-dark">Top 10 Wedding Planners</h4>
+                <p class="text-xs text-gray-500 mt-2">Dhaka Tribune Choice</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-festive-dark text-white">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <h3 class="text-festive-gold font-bold uppercase tracking-widest mb-2">Giving Back</h3>
+                <h2 class="text-4xl font-serif mb-6">Zero Food Waste Policy.</h2>
+                <p class="text-gray-400 leading-relaxed mb-6">Large events generate massive amounts of excess food. Utsab Aura has partnered with local NGOs and orphanages in Dhaka. After every major event, perfectly good, untouched excess food is safely packed and distributed the same night to those in need.</p>
+                <div class="inline-flex items-center gap-3 bg-white/10 px-6 py-3 rounded-full border border-white/20 text-sm font-bold">
+                    <i class="fa-solid fa-bowl-rice text-festive-gold"></i> 50,000+ Meals Donated
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800" class="rounded-2xl shadow-2xl opacity-80" alt="Charity">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-center mb-12 text-festive-dark">Company FAQs</h2>
+            <div class="space-y-4">
+                <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="about-faq-btn w-full text-left px-6 py-4 bg-white font-bold flex justify-between items-center focus:outline-none">
+                        <span>Where is your office located?</span>
+                        <i class="fa-solid fa-chevron-down text-festive-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="about-faq-content hidden px-6 py-4 text-gray-600 bg-gray-50 border-t border-gray-100">
+                        Our corporate headquarters and design studio is located in Banani, Dhaka. We welcome clients for tea and consultations by appointment.
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="about-faq-btn w-full text-left px-6 py-4 bg-white font-bold flex justify-between items-center focus:outline-none">
+                        <span>Do you operate internationally?</span>
+                        <i class="fa-solid fa-chevron-down text-festive-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="about-faq-content hidden px-6 py-4 text-gray-600 bg-gray-50 border-t border-gray-100">
+                        Currently, we operate exclusively within Bangladesh, specializing in destination events in Sylhet and Cox's Bazar, alongside our core Dhaka operations.
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="about-faq-btn w-full text-left px-6 py-4 bg-white font-bold flex justify-between items-center focus:outline-none">
+                        <span>Are you hiring?</span>
+                        <i class="fa-solid fa-chevron-down text-festive-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="about-faq-content hidden px-6 py-4 text-gray-600 bg-gray-50 border-t border-gray-100">
+                        We are always looking for talented 3D designers, event managers, and operations staff. Scroll down to drop your resume!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="careers" class="py-24 px-6 bg-white relative">
+        <div class="max-w-4xl mx-auto bg-festive-cream rounded-[3rem] p-8 md:p-16 border border-festive-gold/30 shadow-xl text-center">
+            <i class="fa-solid fa-briefcase text-4xl text-festive-red mb-6"></i>
+            <h2 class="text-4xl font-serif mb-4 text-festive-dark">Join the Aura Team</h2>
+            <p class="text-gray-600 mb-8 max-w-xl mx-auto">Think you have what it takes to orchestrate chaos into beauty? We are currently hiring Event Coordinators and 3D Visualizers in Dhaka.</p>
+            
+            <form id="careerForm" class="max-w-md mx-auto space-y-4">
+                <input type="text" required placeholder="Full Name" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-red">
+                <input type="email" required placeholder="Email Address" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-red">
+                <select class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-red text-gray-600">
+                    <option value="">Applying for...</option>
+                    <option>Event Coordinator</option>
+                    <option>3D Stage Designer</option>
+                    <option>Logistics / Operations</option>
+                    <option>Internship</option>
+                </select>
+                <input type="url" placeholder="Link to Portfolio / LinkedIn" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-red">
+                <button type="submit" class="w-full bg-festive-red text-white font-bold py-4 rounded-xl hover:bg-festive-dark transition-colors shadow-lg">Submit Application</button>
+                <p id="careerFormSuccess" class="hidden text-festive-green font-bold text-center mt-2">Application received. We will review it shortly!</p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-festive-dark pt-16 pb-32 text-white/70">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12 mb-8">
+            <div class="col-span-1 md:col-span-2">
+                <h2 class="text-3xl font-serif text-festive-gold mb-4">Utsab Aura</h2>
+                <p class="max-w-sm">Elevating the standard of event management in Bangladesh. We bring your dreams to reality with precision and elegance.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="weddings.html" class="hover:text-festive-gold transition">Weddings</a></li>
+                    <li><a href="corporate.html" class="hover:text-festive-gold transition">Corporate</a></li>
+                    <li><a href="venues.html" class="hover:text-festive-gold transition">Venues</a></li>
+                    <li><a href="packages.html" class="hover:text-festive-gold transition">Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Social</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-red transition text-white"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-red transition text-white"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-red transition text-white"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm">
+            <p>&copy; 2026 Utsab Aura Bangladesh. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Team Bio Modal Logic
+        const bioModal = document.getElementById('bioModal');
+        const modalName = document.getElementById('modalName');
+        const modalRole = document.getElementById('modalRole');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalImg = document.getElementById('modalImg');
+
+        function openBio(name, role, desc, img) {
+            modalName.innerText = name;
+            modalRole.innerText = role;
+            modalDesc.innerText = desc;
+            modalImg.src = img;
+            bioModal.classList.add('active');
+        }
+
+        function closeBio() {
+            bioModal.classList.remove('active');
+        }
+
+        // Close on background click
+        bioModal.addEventListener('click', (e) => {
+            if (e.target === bioModal) closeBio();
+        });
+
+        // 2. Timeline Logic
+        function showTimeline(year) {
+            // Update buttons
+            document.querySelectorAll('.tl-btn').forEach(btn => {
+                btn.className = "tl-btn w-14 h-14 rounded-full bg-gray-200 text-gray-600 font-bold hover:bg-festive-red hover:text-white transition-all focus:outline-none ring-4 ring-white";
+            });
+            event.currentTarget.className = "tl-btn active w-14 h-14 rounded-full bg-festive-red text-white font-bold shadow-lg transition-all focus:outline-none ring-4 ring-white";
+
+            // Update content
+            document.querySelectorAll('.timeline-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`tl-${year}`).classList.add('active');
+        }
+
+        // 3. Dynamic Values Rotator
+        const values = [
+            "Uncompromising Quality.",
+            "Flawless Execution.",
+            "Absolute Transparency.",
+            "Relentless Innovation."
+        ];
+        let currentVal = 0;
+        const valueTitle = document.getElementById('valueTitle');
+        const valDots = document.querySelectorAll('.val-dot');
+
+        function setValue(index) {
+            currentVal = index;
+            updateValueUI();
+        }
+
+        function updateValueUI() {
+            valueTitle.style.opacity = 0;
+            setTimeout(() => {
+                valueTitle.innerText = values[currentVal];
+                valueTitle.style.opacity = 1;
+            }, 300);
+
+            valDots.forEach((dot, i) => {
+                if(i === currentVal) {
+                    dot.className = "val-dot w-3 h-3 rounded-full bg-festive-gold transition-all w-8";
+                } else {
+                    dot.className = "val-dot w-3 h-3 rounded-full bg-white/30 hover:bg-white/70 transition-all";
+                }
+            });
+        }
+        
+        // Auto rotate values
+        setInterval(() => {
+            currentVal = (currentVal + 1) % values.length;
+            updateValueUI();
+        }, 4000);
+        
+        // Initialize width of first dot
+        valDots[0].classList.add('w-8');
+
+        // 4. FAQ Accordion Logic
+        const faqBtns = document.querySelectorAll('.about-faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                if(content.classList.contains('hidden')) {
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // 5. Form Submission Mock
+        document.getElementById('careerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Submit Application';
+                btn.disabled = false;
+                this.reset();
+                document.getElementById('careerFormSuccess').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('careerFormSuccess').classList.add('hidden');
+                }, 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

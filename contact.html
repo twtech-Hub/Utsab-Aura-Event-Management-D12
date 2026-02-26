@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Utsab Aura Bangladesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        festive: {
+                            red: '#991b1b',
+                            gold: '#d97706',
+                            green: '#065f46',
+                            cream: '#fffbeb',
+                            dark: '#1c1917',
+                            slate: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fffbeb; }
+        ::-webkit-scrollbar-thumb { background: #1c1917; border-radius: 4px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Toast Notification */
+        .toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: #065f46; color: white; padding: 12px 24px; border-radius: 50px; font-weight: bold; transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 1000; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .toast.show { bottom: 100px; } /* Above the nav dock */
+
+        /* Conditional form fields */
+        .conditional-field { display: none; animation: fadeIn 0.4s ease; }
+        .conditional-field.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-50 text-festive-dark font-sans pb-24 selection:bg-festive-red selection:text-white">
+
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-xl border border-gray-200 shadow-2xl rounded-full px-4 py-3 z-50 flex items-center gap-2 md:gap-6 w-[95%] md:w-auto overflow-x-auto hide-scrollbar">
+        <a href="index.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Home</span>
+        </a>
+        <a href="weddings.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-ring text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Weddings</span>
+        </a>
+        <a href="corporate.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-briefcase text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Corporate</span>
+        </a>
+        <a href="social.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-champagne-glasses text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Social</span>
+        </a>
+        <a href="venues.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-map-location-dot text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Venues</span>
+        </a>
+        <a href="gallery.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-image text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Gallery</span>
+        </a>
+        <a href="packages.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-tags text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Packages</span>
+        </a>
+        <a href="about.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-red transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-users text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">About</span>
+        </a>
+        <a href="contact.html" class="flex flex-col items-center p-2 bg-festive-dark text-white rounded-full hover:bg-festive-red transition-colors min-w-[60px] ring-4 ring-gray-200">
+            <i class="fa-solid fa-paper-plane text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Book</span>
+        </a>
+    </nav>
+
+    <div id="copyToast" class="toast"><i class="fa-solid fa-check-circle mr-2"></i> Copied to clipboard!</div>
+
+    <section class="pt-24 pb-12 px-6 max-w-4xl mx-auto text-center">
+        <h1 class="text-5xl md:text-7xl font-serif text-festive-dark mb-6 leading-tight">Let's Create <br><span class="italic text-festive-red">Something Beautiful.</span></h1>
+        <p class="text-gray-600 text-lg md:text-xl leading-relaxed mb-8">Whether you have a fully formed vision or just a date in mind, our planners are ready to listen.</p>
+        
+        <div class="inline-flex items-center gap-3 bg-white px-6 py-2 rounded-full border border-gray-200 shadow-sm">
+            <div id="statusDot" class="w-3 h-3 rounded-full bg-festive-green animate-pulse"></div>
+            <span id="statusText" class="text-sm font-bold text-gray-700">Dhaka Office is Open</span>
+            <span class="text-gray-400 text-sm mx-2">|</span>
+            <span id="bdTime" class="text-sm text-gray-500 font-mono">10:00 AM BDT</span>
+        </div>
+    </section>
+
+    <section class="py-12 px-6 max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-6">
+            <div onclick="copyText('+8801796059406')" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:border-festive-red hover:shadow-md transition cursor-pointer group text-center">
+                <div class="w-12 h-12 bg-festive-cream rounded-full flex items-center justify-center text-festive-red text-xl mx-auto mb-4 group-hover:scale-110 transition"><i class="fa-solid fa-phone"></i></div>
+                <h3 class="font-bold mb-1">Call Us (BD)</h3>
+                <p class="text-gray-600 font-mono text-sm">+880 1796 059406</p>
+                <p class="text-xs text-gray-400 mt-2 opacity-0 group-hover:opacity-100 transition">Click to copy</p>
+            </div>
+            <div onclick="copyText('mujahidraj65@gmail.com')" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:border-festive-red hover:shadow-md transition cursor-pointer group text-center">
+                <div class="w-12 h-12 bg-festive-cream rounded-full flex items-center justify-center text-festive-red text-xl mx-auto mb-4 group-hover:scale-110 transition"><i class="fa-solid fa-envelope"></i></div>
+                <h3 class="font-bold mb-1">Email Us</h3>
+                <p class="text-gray-600 font-mono text-sm">mujahidraj65@gmail.com</p>
+                <p class="text-xs text-gray-400 mt-2 opacity-0 group-hover:opacity-100 transition">Click to copy</p>
+            </div>
+            <div onclick="window.open('https://wa.me/8801796059406', '_blank')" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:border-green-500 hover:shadow-md transition cursor-pointer group text-center">
+                <div class="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center text-green-600 text-2xl mx-auto mb-4 group-hover:scale-110 transition"><i class="fa-brands fa-whatsapp"></i></div>
+                <h3 class="font-bold mb-1">WhatsApp</h3>
+                <p class="text-gray-600 font-mono text-sm">Instant Chat</p>
+                <p class="text-xs text-gray-400 mt-2 opacity-0 group-hover:opacity-100 transition">Click to open app</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-gray-100">
+            <div class="md:w-5/12 bg-festive-dark text-white p-10 md:p-16 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-festive-red rounded-full blur-[100px] opacity-30"></div>
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-serif mb-4 text-festive-gold">Request a Proposal</h2>
+                    <p class="text-gray-400 mb-10 leading-relaxed">Fill out the form with your details. Our event architects will analyze your requirements and reach out with a tailored consultation plan within 24 hours.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-location-dot text-festive-red mt-1 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold">Banani Studio</h4>
+                                <p class="text-sm text-gray-400">House 12, Road 4, Block F<br>Banani, Dhaka 1213, BD</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-clock text-festive-red mt-1 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold">Operating Hours</h4>
+                                <p class="text-sm text-gray-400">Sun - Thu: 10:00 AM - 7:00 PM<br>Fri - Sat: By Appointment Only</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:w-7/12 p-10 md:p-16 bg-white">
+                <form id="smartContactForm" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Full Name *</label>
+                            <input type="text" required class="w-full mt-2 pb-2 border-b-2 border-gray-200 focus:outline-none focus:border-festive-red bg-transparent transition-colors">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Phone (BD) *</label>
+                            <input type="tel" id="phoneInput" required class="w-full mt-2 pb-2 border-b-2 border-gray-200 focus:outline-none focus:border-festive-red bg-transparent transition-colors" placeholder="01XXX-XXXXXX">
+                            <p id="phoneError" class="text-xs text-red-500 mt-1 hidden">Please enter a valid BD number</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Email Address</label>
+                        <input type="email" class="w-full mt-2 pb-2 border-b-2 border-gray-200 focus:outline-none focus:border-festive-red bg-transparent transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Inquiry Type *</label>
+                        <select id="inquiryType" required class="w-full mt-2 pb-2 border-b-2 border-gray-200 focus:outline-none focus:border-festive-red bg-transparent transition-colors cursor-pointer text-festive-dark font-bold">
+                            <option value="">Select an option...</option>
+                            <option value="wedding">Wedding Planning</option>
+                            <option value="corporate">Corporate Event / B2B</option>
+                            <option value="social">Social Party / Concert</option>
+                            <option value="other">General Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div id="weddingFields" class="conditional-field bg-festive-cream p-4 rounded-xl border border-festive-gold/30">
+                        <label class="text-xs font-bold text-gray-700 uppercase tracking-widest">Events Needed</label>
+                        <div class="flex flex-wrap gap-4 mt-3">
+                            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="accent-festive-red"> Holud / Mehendi</label>
+                            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="accent-festive-red"> Akdh / Biye</label>
+                            <label class="flex items-center gap-2 text-sm"><input type="checkbox" class="accent-festive-red"> Reception</label>
+                        </div>
+                    </div>
+
+                    <div id="corporateFields" class="conditional-field bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        <label class="text-xs font-bold text-gray-700 uppercase tracking-widest">Company Name</label>
+                        <input type="text" class="w-full mt-2 pb-2 border-b border-gray-300 focus:outline-none focus:border-festive-slate bg-transparent transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Event Date (Approx)</label>
+                        <input type="date" class="w-full mt-2 pb-2 border-b-2 border-gray-200 focus:outline-none focus:border-festive-red bg-transparent transition-colors text-gray-600">
+                    </div>
+
+                    <div>
+                        <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Message / Venue Ideas</label>
+                        <textarea rows="2" class="w-full mt-2 pb-2 border-b-2 border-gray-200 focus:outline-none focus:border-festive-red bg-transparent transition-colors"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="w-full bg-festive-red text-white font-bold py-4 rounded-xl hover:bg-festive-dark transition-colors shadow-lg mt-6">Send Inquiry</button>
+                    
+                    <div id="formSuccessMsg" class="hidden mt-4 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                        <div>
+                            <p class="font-bold">Success!</p>
+                            <p class="text-sm">Your inquiry has been routed to our team.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-cream border-y border-festive-gold/20">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-serif mb-4 text-festive-dark">Too busy for a form? Let's talk.</h2>
+            <p class="text-gray-600 mb-12">Book a 30-minute Google Meet video consultation with our lead planner.</p>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-200 p-8 max-w-3xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/2 border-r border-gray-100 pr-0 md:pr-8">
+                        <h4 class="font-bold text-left mb-4">Select a Day</h4>
+                        <div class="grid grid-cols-7 gap-2 text-center text-sm font-bold text-gray-400 mb-2">
+                            <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2 text-center text-sm">
+                            <div class="p-2 text-gray-300">1</div><div class="p-2 text-gray-300">2</div><div class="p-2 text-gray-300">3</div>
+                            <div class="p-2 bg-gray-50 rounded-lg cursor-pointer hover:bg-festive-gold hover:text-white transition">4</div>
+                            <div class="p-2 bg-gray-50 rounded-lg cursor-pointer hover:bg-festive-gold hover:text-white transition">5</div>
+                            <div class="p-2 text-gray-300">6</div><div class="p-2 text-gray-300">7</div>
+                            <div class="p-2 bg-festive-gold text-white rounded-lg shadow-md cursor-pointer">8</div>
+                            <div class="p-2 bg-gray-50 rounded-lg cursor-pointer hover:bg-festive-gold hover:text-white transition">9</div>
+                            <div class="p-2 bg-gray-50 rounded-lg cursor-pointer hover:bg-festive-gold hover:text-white transition">10</div>
+                            <div class="p-2 bg-gray-50 rounded-lg cursor-pointer hover:bg-festive-gold hover:text-white transition">11</div>
+                            <div class="p-2 bg-gray-50 rounded-lg cursor-pointer hover:bg-festive-gold hover:text-white transition">12</div>
+                            <div class="p-2 text-gray-300">13</div><div class="p-2 text-gray-300">14</div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 text-left">
+                        <h4 class="font-bold mb-4">Available Times <span class="text-gray-400 text-xs font-normal">(BDT)</span></h4>
+                        <div class="space-y-3">
+                            <button class="w-full border border-gray-200 text-festive-dark font-bold py-2 rounded-lg hover:border-festive-gold hover:text-festive-gold transition focus:bg-festive-gold focus:text-white">11:00 AM</button>
+                            <button class="w-full border border-gray-200 text-festive-dark font-bold py-2 rounded-lg hover:border-festive-gold hover:text-festive-gold transition focus:bg-festive-gold focus:text-white">02:30 PM</button>
+                            <button class="w-full border border-gray-200 text-festive-dark font-bold py-2 rounded-lg hover:border-festive-gold hover:text-festive-gold transition focus:bg-festive-gold focus:text-white">04:00 PM</button>
+                            <button class="w-full border border-gray-200 text-festive-dark font-bold py-2 rounded-lg hover:border-festive-gold hover:text-festive-gold transition focus:bg-festive-gold focus:text-white">05:30 PM</button>
+                        </div>
+                        <button onclick="alert('In a production environment, this would open a Calendly or Google Calendar booking widget.')" class="w-full bg-festive-dark text-white font-bold py-3 rounded-lg mt-6 hover:bg-festive-red transition shadow-lg">Confirm Time</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-0 relative h-[50vh] bg-gray-200 border-b border-gray-300 flex items-center justify-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2000" class="absolute inset-0 w-full h-full object-cover opacity-40 blur-[2px]" alt="Map background">
+        <div class="absolute inset-0 bg-white/60 backdrop-blur-sm"></div>
+        
+        <div class="z-10 bg-white p-8 rounded-3xl shadow-2xl max-w-sm text-center border border-gray-100 transform transition hover:-translate-y-2">
+            <div class="w-16 h-16 bg-festive-red text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-4 shadow-lg ring-4 ring-red-100">
+                <i class="fa-solid fa-map-pin"></i>
+            </div>
+            <h3 class="text-2xl font-serif font-bold text-festive-dark mb-2">Banani Studio</h3>
+            <p class="text-gray-600 mb-6 text-sm">House 12, Road 4, Block F<br>Banani, Dhaka 1213, Bangladesh</p>
+            <a href="https://maps.google.com" target="_blank" class="inline-block bg-festive-dark text-white px-6 py-2 rounded-full text-sm font-bold hover:bg-festive-red transition shadow-md"><i class="fa-solid fa-directions mr-2"></i>Get Directions</a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-serif text-center mb-12 text-festive-dark">Direct Department Lines</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 text-center">
+                    <i class="fa-solid fa-paint-roller text-3xl text-festive-gold mb-3"></i>
+                    <h4 class="font-bold text-sm mb-1">Decor & Design</h4>
+                    <p class="text-xs text-gray-500 hover:text-festive-red cursor-pointer" onclick="copyText('design@utsabaura.com')">design@utsabaura.com</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 text-center">
+                    <i class="fa-solid fa-utensils text-3xl text-festive-gold mb-3"></i>
+                    <h4 class="font-bold text-sm mb-1">Catering & Food</h4>
+                    <p class="text-xs text-gray-500 hover:text-festive-red cursor-pointer" onclick="copyText('food@utsabaura.com')">food@utsabaura.com</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 text-center">
+                    <i class="fa-solid fa-briefcase text-3xl text-festive-slate mb-3"></i>
+                    <h4 class="font-bold text-sm mb-1">Corporate B2B</h4>
+                    <p class="text-xs text-gray-500 hover:text-festive-red cursor-pointer" onclick="copyText('b2b@utsabaura.com')">b2b@utsabaura.com</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 text-center">
+                    <i class="fa-solid fa-file-invoice-dollar text-3xl text-green-600 mb-3"></i>
+                    <h4 class="font-bold text-sm mb-1">Billing & Accounts</h4>
+                    <p class="text-xs text-gray-500 hover:text-festive-red cursor-pointer" onclick="copyText('accounts@utsabaura.com')">accounts@utsabaura.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-festive-red text-white">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-6">
+                <div class="w-16 h-16 border-2 border-white rounded-full flex items-center justify-center text-3xl shrink-0 animate-bounce"><i class="fa-solid fa-truck-fast"></i></div>
+                <div>
+                    <h3 class="text-2xl font-bold font-serif">On-Ground Emergency?</h3>
+                    <p class="text-white/80 text-sm max-w-md">If you have an event currently running with us and need immediate escalated support, use the 24/7 hotline.</p>
+                </div>
+            </div>
+            <a href="tel:+8801796059406" class="bg-white text-festive-red px-8 py-4 rounded-full font-bold text-xl hover:bg-festive-dark hover:text-white transition whitespace-nowrap shadow-xl">Call Emergency</a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-dark text-white text-center px-6">
+        <div class="max-w-3xl mx-auto">
+            <i class="fa-solid fa-handshake-angle text-5xl text-festive-gold mb-6"></i>
+            <h2 class="text-4xl font-serif mb-4">Want to work with us?</h2>
+            <p class="text-gray-400 mb-8 leading-relaxed">Are you a venue owner, photographer, catering service, or artist in Bangladesh? We are constantly expanding our premium vendor network. Do not use the client form.</p>
+            <a href="mailto:partners@utsabaura.com?subject=Vendor Application" class="inline-block border-2 border-festive-gold text-festive-gold px-8 py-3 rounded-full font-bold hover:bg-festive-gold hover:text-white transition">Apply as a Vendor</a>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white border-b border-gray-200">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/3">
+                <img src="https://images.unsplash.com/photo-1522083111893-6c8411d33939?q=80&w=600" class="rounded-2xl shadow-lg" alt="NRB Planning">
+            </div>
+            <div class="md:w-2/3">
+                <span class="text-festive-red font-bold uppercase tracking-widest text-xs mb-2 block">Global Clients</span>
+                <h3 class="text-3xl font-serif text-festive-dark mb-4">Planning from Abroad? (NRB)</h3>
+                <p class="text-gray-600 mb-6 leading-relaxed">Over 40% of our weddings are planned for Non-Resident Bangladeshis flying in from the USA, UK, and Australia. We handle 100% of the logistics locally so you just have to land and celebrate.</p>
+                <ul class="text-sm font-bold text-gray-700 grid grid-cols-2 gap-3">
+                    <li><i class="fa-solid fa-earth-americas text-festive-gold mr-2"></i> Zoom Consultations</li>
+                    <li><i class="fa-solid fa-money-bill-transfer text-festive-gold mr-2"></i> Int'l Wire Transfers</li>
+                    <li><i class="fa-solid fa-hotel text-festive-gold mr-2"></i> Guest Hotel Booking</li>
+                    <li><i class="fa-solid fa-car text-festive-gold mr-2"></i> Airport Transfers</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-center mb-12 text-festive-dark">Pre-Booking FAQs</h2>
+            <div class="space-y-4">
+                <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="faq-btn w-full text-left px-6 py-4 bg-white font-bold flex justify-between items-center focus:outline-none">
+                        <span>Is the initial consultation free?</span>
+                        <i class="fa-solid fa-plus text-festive-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 py-4 text-gray-600 bg-gray-50 border-t border-gray-100">
+                        Yes, your first 45-minute consultation (either in our Banani office or via Google Meet) is completely free and holds no obligation.
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="faq-btn w-full text-left px-6 py-4 bg-white font-bold flex justify-between items-center focus:outline-none">
+                        <span>How quickly do you respond?</span>
+                        <i class="fa-solid fa-plus text-festive-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 py-4 text-gray-600 bg-gray-50 border-t border-gray-100">
+                        During Dhaka office hours (10 AM - 7 PM), we typically respond to form inquiries within 2 hours. For faster replies, use WhatsApp.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white overflow-hidden border-b border-gray-100">
+        <div class="flex space-x-12 animate-[marquee_15s_linear_infinite] whitespace-nowrap items-center px-4">
+            <span class="text-3xl font-serif font-bold text-gray-800"><i class="fa-brands fa-instagram text-festive-red mr-2"></i> @UtsabAura</span>
+            <span class="text-gray-300">•</span>
+            <span class="text-3xl font-serif font-bold text-gray-800"><i class="fa-brands fa-facebook text-blue-600 mr-2"></i> /UtsabAuraBD</span>
+            <span class="text-gray-300">•</span>
+            <span class="text-3xl font-serif font-bold text-gray-800"><i class="fa-brands fa-youtube text-red-600 mr-2"></i> Utsab Aura Experiences</span>
+            <span class="text-gray-300">•</span>
+             <span class="text-3xl font-serif font-bold text-gray-800"><i class="fa-brands fa-instagram text-festive-red mr-2"></i> @UtsabAura</span>
+             <span class="text-gray-300">•</span>
+             <span class="text-3xl font-serif font-bold text-gray-800"><i class="fa-brands fa-facebook text-blue-600 mr-2"></i> /UtsabAuraBD</span>
+        </div>
+        <style>
+            @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        </style>
+    </section>
+
+    <footer class="bg-festive-dark pt-16 pb-32 text-white/70">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12 mb-8">
+            <div class="col-span-1 md:col-span-2">
+                <h2 class="text-3xl font-serif text-festive-gold mb-4">Utsab Aura</h2>
+                <p class="max-w-sm">Elevating the standard of event management in Bangladesh. We bring your dreams to reality with precision and elegance.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="weddings.html" class="hover:text-festive-gold transition">Weddings</a></li>
+                    <li><a href="corporate.html" class="hover:text-festive-gold transition">Corporate</a></li>
+                    <li><a href="venues.html" class="hover:text-festive-gold transition">Venues</a></li>
+                    <li><a href="packages.html" class="hover:text-festive-gold transition">Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Social</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-red transition text-white"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-red transition text-white"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-red transition text-white"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm">
+            <p>&copy; 2026 Utsab Aura Bangladesh. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Live Dhaka Time & Office Status logic
+        function updateBDTime() {
+            // Using a static offset for BD time (UTC+6)
+            const d = new Date();
+            const utc = d.getTime() + (d.getTimezoneOffset() * 60000);
+            const bdDate = new Date(utc + (3600000 * 6));
+            
+            let hours = bdDate.getHours();
+            let minutes = bdDate.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            
+            document.getElementById('bdTime').innerText = hours + ':' + minutes + ' ' + ampm + ' BDT';
+
+            // Office logic: Open Sun-Thu 10am-7pm BD time
+            const day = bdDate.getDay(); // 0=Sun, 6=Sat
+            const hour24 = bdDate.getHours();
+            
+            const statusDot = document.getElementById('statusDot');
+            const statusText = document.getElementById('statusText');
+
+            // Fri(5) and Sat(6) are closed, or before 10(10am), or after 19(7pm)
+            if(day === 5 || day === 6 || hour24 < 10 || hour24 >= 19) {
+                statusDot.className = "w-3 h-3 rounded-full bg-red-500 animate-pulse";
+                statusText.innerText = "Dhaka Office is Closed";
+            } else {
+                statusDot.className = "w-3 h-3 rounded-full bg-festive-green animate-pulse";
+                statusText.innerText = "Dhaka Office is Open";
+            }
+        }
+        setInterval(updateBDTime, 1000);
+        updateBDTime(); // init
+
+        // 2. Click-to-Copy Functionality
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('copyToast');
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            });
+        }
+
+        // 3. Smart Conditional Form Logic
+        const inquiryType = document.getElementById('inquiryType');
+        const weddingFields = document.getElementById('weddingFields');
+        const corporateFields = document.getElementById('corporateFields');
+        const phoneInput = document.getElementById('phoneInput');
+        const phoneError = document.getElementById('phoneError');
+
+        inquiryType.addEventListener('change', function() {
+            // Reset
+            weddingFields.classList.remove('active');
+            corporateFields.classList.remove('active');
+
+            if(this.value === 'wedding') {
+                weddingFields.classList.add('active');
+            } else if (this.value === 'corporate') {
+                corporateFields.classList.add('active');
+            }
+        });
+
+        // Basic BD Phone validation simulation on blur
+        phoneInput.addEventListener('blur', function() {
+            // Check if it starts with 01 and has 11 digits (basic BD validation)
+            const val = this.value.replace(/[^0-9]/g, '');
+            if(val.length > 0 && (val.length !== 11 || !val.startsWith('01'))) {
+                phoneError.classList.remove('hidden');
+                this.classList.add('border-red-500');
+            } else {
+                phoneError.classList.add('hidden');
+                this.classList.remove('border-red-500');
+            }
+        });
+
+        // Form Submission Mock
+        document.getElementById('smartContactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Re-validate phone
+            const val = phoneInput.value.replace(/[^0-9]/g, '');
+            if(val.length !== 11 || !val.startsWith('01')) {
+                phoneError.classList.remove('hidden');
+                phoneInput.focus();
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Send Inquiry';
+                btn.disabled = false;
+                this.reset();
+                weddingFields.classList.remove('active');
+                corporateFields.classList.remove('active');
+                
+                document.getElementById('formSuccessMsg').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('formSuccessMsg').classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+
+        // 4. FAQ Accordion Logic
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                if(content.classList.contains('hidden')) {
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

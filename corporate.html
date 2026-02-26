@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Events | Utsab Aura Bangladesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        festive: {
+                            red: '#991b1b',
+                            gold: '#d97706',
+                            green: '#065f46',
+                            cream: '#fffbeb',
+                            dark: '#1c1917',
+                            slate: '#334155' /* Added for corporate feel */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fffbeb; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Carousel Transitions */
+        .carousel-slide { transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-50 text-festive-dark font-sans pb-24 selection:bg-festive-slate selection:text-white">
+
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-xl border border-gray-200 shadow-2xl rounded-full px-4 py-3 z-50 flex items-center gap-2 md:gap-6 w-[95%] md:w-auto overflow-x-auto hide-scrollbar">
+        <a href="index.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-slate transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Home</span>
+        </a>
+        <a href="weddings.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-slate transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-ring text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Weddings</span>
+        </a>
+        <a href="corporate.html" class="flex flex-col items-center p-2 text-festive-slate transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-briefcase text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Corporate</span>
+        </a>
+        <a href="social.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-slate transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-champagne-glasses text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Social</span>
+        </a>
+        <a href="venues.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-slate transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-map-location-dot text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Venues</span>
+        </a>
+        <a href="gallery.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-slate transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-image text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Gallery</span>
+        </a>
+        <a href="packages.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-slate transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-tags text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Packages</span>
+        </a>
+        <a href="about.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-slate transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-users text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">About</span>
+        </a>
+        <a href="contact.html" class="flex flex-col items-center p-2 bg-festive-slate text-white rounded-full hover:bg-festive-dark transition-colors min-w-[60px]">
+            <i class="fa-solid fa-paper-plane text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Book</span>
+        </a>
+    </nav>
+
+    <section class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-festive-slate/90 to-black/70 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2000" alt="Corporate Event" class="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000">
+        <div class="z-20 text-center px-4 max-w-5xl mt-12">
+            <span class="inline-block py-1 px-3 border border-white/30 rounded-full text-white/80 text-xs font-bold tracking-widest uppercase mb-6 backdrop-blur-sm">B2B Event Solutions</span>
+            <h1 class="text-5xl md:text-7xl text-white font-sans font-bold mb-6 leading-tight drop-shadow-2xl">Precision. Impact. <br><span class="text-festive-gold">Brand Excellence.</span></h1>
+            <p class="text-white/80 text-lg md:text-xl font-light drop-shadow-md mb-10 max-w-2xl mx-auto">From high-stakes AGMs in Gulshan to nationwide product launches, we engineer corporate experiences that drive ROI and elevate your brand in Bangladesh.</p>
+            <button onclick="document.getElementById('b2b-form').scrollIntoView()" class="bg-white text-festive-slate px-8 py-4 rounded-full font-bold hover:bg-festive-gold hover:text-white transition-colors duration-300 shadow-xl">
+                Discuss Your Next Event
+            </button>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h3 class="text-festive-slate font-bold uppercase tracking-widest mb-4">Why Utsab Aura Corporate?</h3>
+                <h2 class="text-4xl font-serif mb-6">We understand that corporate events are investments.</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">Unlike social events, B2B gatherings require strict timeline management, flawless audiovisual execution, and an environment that fosters networking. We act as an extension of your marketing team, ensuring your corporate identity is reflected in every pixel on the LED screen and every cup of coffee served.</p>
+                <div class="flex gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex-1">
+                        <i class="fa-solid fa-clock text-2xl text-festive-gold mb-2"></i>
+                        <h4 class="font-bold text-sm">On-Time Execution</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex-1">
+                        <i class="fa-solid fa-shield-halved text-2xl text-festive-gold mb-2"></i>
+                        <h4 class="font-bold text-sm">Brand Compliance</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute inset-0 bg-festive-slate rounded-3xl transform translate-x-4 translate-y-4"></div>
+                <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1000" class="relative z-10 rounded-3xl shadow-xl object-cover h-[400px] w-full" alt="Corporate Strategy">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-center mb-16 text-festive-slate">Core Corporate Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group bg-gray-50 rounded-2xl p-8 hover:bg-festive-slate hover:text-white transition-colors duration-300 border border-gray-100">
+                    <div class="w-14 h-14 bg-white text-festive-slate rounded-full flex items-center justify-center text-2xl mb-6 shadow-sm group-hover:text-festive-gold">
+                        <i class="fa-solid fa-users-viewfinder"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Conferences & AGMs</h3>
+                    <p class="text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed">End-to-end management of Annual General Meetings, including shareholder registration, secure voting setups, and premium catering at venues like BICC.</p>
+                </div>
+                <div class="group bg-gray-50 rounded-2xl p-8 hover:bg-festive-slate hover:text-white transition-colors duration-300 border border-gray-100">
+                    <div class="w-14 h-14 bg-white text-festive-slate rounded-full flex items-center justify-center text-2xl mb-6 shadow-sm group-hover:text-festive-gold">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Product Launches</h3>
+                    <p class="text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed">High-impact reveals with kinetic lighting, 3D mapping, and media management to ensure your new product captures the market's attention immediately.</p>
+                </div>
+                <div class="group bg-gray-50 rounded-2xl p-8 hover:bg-festive-slate hover:text-white transition-colors duration-300 border border-gray-100">
+                    <div class="w-14 h-14 bg-white text-festive-slate rounded-full flex items-center justify-center text-2xl mb-6 shadow-sm group-hover:text-festive-gold">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Gala Dinners & Awards</h3>
+                    <p class="text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed">Sophisticated evening setups with red carpets, customized trophies, celebrity hosts, and formal sit-down dinners for employee recognition.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-festive-dark text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-20 pointer-events-none">
+            <div class="w-full h-full" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 30px 30px;"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12 relative z-10">
+            <div class="md:w-1/2">
+                <h2 class="text-4xl font-serif mb-6"><span class="text-festive-gold">State-of-the-Art</span><br> Audiovisual Production</h2>
+                <p class="text-gray-400 mb-8">A corporate event without flawless tech is a disaster. We house our own inventory of premium AV equipment to guarantee zero downtime.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-4"><i class="fa-solid fa-display text-festive-gold text-xl"></i> <span>P2.5 & P3 Curved LED Screens</span></li>
+                    <li class="flex items-center gap-4"><i class="fa-solid fa-microphone-lines text-festive-gold text-xl"></i> <span>Line Array Sound Systems (JBL, RCF)</span></li>
+                    <li class="flex items-center gap-4"><i class="fa-solid fa-lightbulb text-festive-gold text-xl"></i> <span>Intelligent Moving Heads & Laser Shows</span></li>
+                    <li class="flex items-center gap-4"><i class="fa-solid fa-satellite-dish text-festive-gold text-xl"></i> <span>Multi-cam Live Streaming & Zoom Integration</span></li>
+                </ul>
+            </div>
+            <div class="md:w-1/2 h-[400px]">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1000" class="w-full h-full object-cover rounded-2xl shadow-2xl border border-white/10" alt="Stage Tech">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif mb-4 text-festive-slate">Corporate Venue Matcher</h2>
+                <p class="text-gray-600">Select your estimated guest count to see our recommended premium venues in Dhaka.</p>
+            </div>
+
+            <div class="flex justify-center gap-4 mb-10 overflow-x-auto pb-4">
+                <button onclick="filterVenues('all')" class="venue-filter-btn active px-6 py-2 rounded-full bg-festive-slate text-white font-bold">All Sizes</button>
+                <button onclick="filterVenues('small')" class="venue-filter-btn px-6 py-2 rounded-full bg-white text-gray-600 border border-gray-300 font-bold hover:border-festive-slate">Intimate (50-200)</button>
+                <button onclick="filterVenues('medium')" class="venue-filter-btn px-6 py-2 rounded-full bg-white text-gray-600 border border-gray-300 font-bold hover:border-festive-slate">Mid-Scale (200-600)</button>
+                <button onclick="filterVenues('large')" class="venue-filter-btn px-6 py-2 rounded-full bg-white text-gray-600 border border-gray-300 font-bold hover:border-festive-slate">Massive (600+)</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="venueGrid">
+                <div class="venue-card small bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89400bb1536?q=80&w=600" class="h-48 w-full object-cover" alt="Renaissance">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-festive-gold uppercase tracking-wider">Gulshan, Dhaka</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2">Renaissance Dhaka Hotel</h3>
+                        <p class="text-gray-500 text-sm"><i class="fa-solid fa-users mr-2"></i> Ideal for: 50 - 150 pax</p>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fa-solid fa-star mr-2"></i> Best for: Board Meetings, Intimate Launches</p>
+                    </div>
+                </div>
+                <div class="venue-card medium bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=600" class="h-48 w-full object-cover" alt="Radisson">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-festive-gold uppercase tracking-wider">Cantonment, Dhaka</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2">Radisson Blu Water Garden</h3>
+                        <p class="text-gray-500 text-sm"><i class="fa-solid fa-users mr-2"></i> Ideal for: 200 - 600 pax</p>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fa-solid fa-star mr-2"></i> Best for: Corporate Galas, Seminars</p>
+                    </div>
+                </div>
+                <div class="venue-card large bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?q=80&w=600" class="h-48 w-full object-cover" alt="ICCB">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-festive-gold uppercase tracking-wider">Kuril, Dhaka</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2">ICCB (Navaratri Hall)</h3>
+                        <p class="text-gray-500 text-sm"><i class="fa-solid fa-users mr-2"></i> Ideal for: 1000 - 3000+ pax</p>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fa-solid fa-star mr-2"></i> Best for: Mega AGMs, Grand Expos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row-reverse items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1528605105345-5344ea20e269?q=80&w=1000" class="rounded-[2rem] shadow-xl w-full h-[350px] object-cover" alt="High Tea">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-festive-slate font-bold uppercase tracking-widest mb-2">Culinary Excellence</h3>
+                <h2 class="text-4xl font-serif mb-6">Executive Dining & High Tea</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">Impress your stakeholders with our premium corporate catering. We offer everything from live barista stations for seminar breaks to 5-course plated dinners for VIP guests.</p>
+                <div class="flex flex-wrap gap-3">
+                    <span class="bg-gray-100 px-4 py-2 rounded-full text-sm font-bold text-gray-700">Artisanal Coffee Breaks</span>
+                    <span class="bg-gray-100 px-4 py-2 rounded-full text-sm font-bold text-gray-700">Buffet Lunch Stations</span>
+                    <span class="bg-gray-100 px-4 py-2 rounded-full text-sm font-bold text-gray-700">VIP Plated Service</span>
+                    <span class="bg-gray-100 px-4 py-2 rounded-full text-sm font-bold text-gray-700">Custom Branded Desserts</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-slate text-white text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <i class="fa-solid fa-plane-departure text-4xl text-festive-gold mb-6"></i>
+            <h2 class="text-4xl md:text-5xl font-serif mb-6">Corporate Offsites & Retreats</h2>
+            <p class="text-gray-300 text-lg mb-10">Take your team out of the Dhaka gridlock. We organize all-inclusive team-building retreats to luxury resorts in Sylhet (e.g., Grand Sultan) and Cox's Bazar (e.g., Sea Pearl), handling flights, accommodations, and itinerary planning.</p>
+            <a href="contact.html" class="inline-block border-2 border-festive-gold text-festive-gold px-8 py-3 rounded-full font-bold hover:bg-festive-gold hover:text-white transition-colors">Plan a Retreat</a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-serif text-festive-slate mb-2">Success Stories</h2>
+                    <p class="text-gray-600">Recent corporate milestones we've executed.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="moveCarousel(-1)" class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-festive-slate hover:text-white transition"><i class="fa-solid fa-arrow-left"></i></button>
+                    <button onclick="moveCarousel(1)" class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-festive-slate hover:text-white transition"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="relative overflow-hidden w-full">
+                <div id="carouselTrack" class="flex gap-6 transition-transform duration-500 ease-in-out" style="transform: translateX(0%);">
+                    
+                    <div class="min-w-[100%] md:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)] bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=600" class="w-full h-48 object-cover rounded-xl mb-4" alt="Banking AGM">
+                        <span class="text-festive-gold text-xs font-bold uppercase">Finance Sector</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">National Bank AGM 2025</h3>
+                        <p class="text-gray-600 text-sm">Managed 2,500 shareholders at ICCB with a secure digital voting system and multi-hall live streaming.</p>
+                    </div>
+                    <div class="min-w-[100%] md:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)] bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                        <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=600" class="w-full h-48 object-cover rounded-xl mb-4" alt="Tech Launch">
+                        <span class="text-festive-gold text-xs font-bold uppercase">Tech Sector</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">Smartphone Series Launch</h3>
+                        <p class="text-gray-600 text-sm">A highly anticipated launch at Le Méridien featuring 3D holographic presentations and media PR management.</p>
+                    </div>
+                    <div class="min-w-[100%] md:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)] bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=600" class="w-full h-48 object-cover rounded-xl mb-4" alt="Gala Dinner">
+                        <span class="text-festive-gold text-xs font-bold uppercase">FMCG Sector</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">Annual Distributor Awards</h3>
+                        <p class="text-gray-600 text-sm">An Oscar-style gala dinner for top 500 nationwide distributors with live performances and custom trophies.</p>
+                    </div>
+                     <div class="min-w-[100%] md:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)] bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600" class="w-full h-48 object-cover rounded-xl mb-4" alt="Workshop">
+                        <span class="text-festive-gold text-xs font-bold uppercase">NGO Sector</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">International Health Summit</h3>
+                        <p class="text-gray-600 text-sm">A 3-day multi-track conference with translation booths and VIP protocol for foreign delegates.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-100">
+        <div class="max-w-4xl mx-auto bg-white p-10 md:p-16 rounded-[2rem] border border-gray-200 shadow-xl">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-serif mb-4 text-festive-slate">B2B Event Budget Calculator</h2>
+                <p class="text-gray-600">Get a quick baseline estimate for your corporate gathering in BDT.</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Event Format</label>
+                        <select id="corpType" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-festive-slate">
+                            <option value="2000">Seminar / Workshop (Basic AV + Lunch)</option>
+                            <option value="4000">Gala Dinner / Awards (Premium Decor + Dinner)</option>
+                            <option value="5000">Product Launch (High-End Tech + Media)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Number of Delegates</label>
+                        <input type="number" id="corpGuests" value="200" min="50" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-festive-slate">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-4 mt-6">Technical Add-ons</label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <label class="flex items-center gap-2 cursor-pointer bg-gray-50 p-3 rounded-lg border border-gray-200 hover:border-festive-slate transition-colors">
+                            <input type="checkbox" class="corpAddon w-5 h-5 accent-festive-slate" value="100000">
+                            <span class="text-sm">Large LED Wall</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer bg-gray-50 p-3 rounded-lg border border-gray-200 hover:border-festive-slate transition-colors">
+                            <input type="checkbox" class="corpAddon w-5 h-5 accent-festive-slate" value="50000">
+                            <span class="text-sm">Live Streaming</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer bg-gray-50 p-3 rounded-lg border border-gray-200 hover:border-festive-slate transition-colors">
+                            <input type="checkbox" class="corpAddon w-5 h-5 accent-festive-slate" value="80000">
+                            <span class="text-sm">Custom Branding/Photo Zones</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center">
+                    <div>
+                        <p class="text-sm text-gray-500 uppercase tracking-widest">Estimated Cost</p>
+                        <h3 class="text-4xl font-bold text-festive-slate font-sans">৳ <span id="corpEstimate">800,000</span></h3>
+                    </div>
+                    <button onclick="document.getElementById('b2b-form').scrollIntoView()" class="mt-4 md:mt-0 bg-festive-slate text-white px-6 py-3 rounded-xl font-bold hover:bg-festive-dark transition">Request Formal Proposal</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white overflow-hidden border-b border-gray-100">
+        <h3 class="text-center text-gray-400 text-sm uppercase tracking-[0.2em] mb-8 font-bold">Trusted by Industry Leaders in Bangladesh</h3>
+        <div class="flex space-x-16 animate-[marquee_25s_linear_infinite] whitespace-nowrap items-center px-4 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+            <span class="text-3xl font-bold font-sans">BRAC Bank</span>
+            <span class="text-3xl font-bold font-serif italic">Grameenphone</span>
+            <span class="text-3xl font-bold font-sans tracking-tighter">BEXIMCO</span>
+            <span class="text-3xl font-bold font-sans">Walton</span>
+            <span class="text-3xl font-bold font-serif">Unilever BD</span>
+            <span class="text-3xl font-bold font-sans">BRAC Bank</span>
+            <span class="text-3xl font-bold font-serif italic">Grameenphone</span>
+            <span class="text-3xl font-bold font-sans tracking-tighter">BEXIMCO</span>
+        </div>
+        <style>
+            @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        </style>
+    </section>
+
+    <section id="b2b-form" class="py-24 px-6 bg-festive-slate text-white">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-16">
+            <div class="md:w-5/12">
+                <h2 class="text-4xl font-serif mb-4">Partner with us.</h2>
+                <p class="text-gray-300 mb-8">Fill out the form with your company details. Our corporate account manager will send you our agency profile and schedule a meeting at your office.</p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-pdf text-festive-gold"></i></div>
+                        <div>
+                            <h4 class="font-bold">Company Profile</h4>
+                            <p class="text-sm text-gray-400">Available upon request.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope text-festive-gold"></i></div>
+                        <div>
+                            <h4 class="font-bold">Direct Email</h4>
+                            <p class="text-sm text-gray-400">corporate@utsabaura.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:w-7/12 bg-white rounded-2xl p-8 text-festive-slate shadow-2xl">
+                <form id="corporateForm" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase">Contact Name *</label>
+                            <input type="text" required class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-festive-slate bg-transparent transition-colors">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase">Designation</label>
+                            <input type="text" class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-festive-slate bg-transparent transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-gray-500 uppercase">Company Name *</label>
+                        <input type="text" required class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-festive-slate bg-transparent transition-colors">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase">Email Address *</label>
+                            <input type="email" required class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-festive-slate bg-transparent transition-colors">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase">Phone (BD) *</label>
+                            <input type="tel" required class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-festive-slate bg-transparent transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-gray-500 uppercase">Brief Event Description</label>
+                        <textarea rows="2" class="w-full border-b-2 border-gray-200 py-2 focus:outline-none focus:border-festive-slate bg-transparent transition-colors"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-festive-slate text-white font-bold py-4 rounded-xl mt-4 hover:bg-festive-gold transition-colors">Submit RFP</button>
+                    <p id="corpFormSuccess" class="hidden text-green-600 font-bold text-center mt-2">Received! We will review and contact you shortly.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-festive-dark pt-16 pb-32 text-white/70">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12 mb-8">
+            <div class="col-span-1 md:col-span-2">
+                <h2 class="text-3xl font-serif text-festive-gold mb-4">Utsab Aura</h2>
+                <p class="max-w-sm">Elevating the standard of event management in Bangladesh. We bring your dreams to reality with precision and elegance.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="weddings.html" class="hover:text-festive-gold transition">Weddings</a></li>
+                    <li><a href="corporate.html" class="text-festive-gold transition">Corporate</a></li>
+                    <li><a href="venues.html" class="hover:text-festive-gold transition">Venues</a></li>
+                    <li><a href="packages.html" class="hover:text-festive-gold transition">Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Social</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-red transition text-white"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-red transition text-white"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-red transition text-white"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm">
+            <p>&copy; 2026 Utsab Aura Bangladesh. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Venue Filter Logic
+        function filterVenues(size) {
+            // Update buttons
+            document.querySelectorAll('.venue-filter-btn').forEach(btn => {
+                btn.className = "venue-filter-btn px-6 py-2 rounded-full bg-white text-gray-600 border border-gray-300 font-bold hover:border-festive-slate";
+            });
+            event.currentTarget.className = "venue-filter-btn active px-6 py-2 rounded-full bg-festive-slate text-white font-bold";
+
+            // Filter cards
+            const cards = document.querySelectorAll('.venue-card');
+            cards.forEach(card => {
+                if (size === 'all' || card.classList.contains(size)) {
+                    card.style.display = 'block';
+                    // Trigger simple reflow animation
+                    card.style.animation = 'none';
+                    card.offsetHeight; /* trigger reflow */
+                    card.style.animation = 'fadeIn 0.5s ease-in-out';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 2. Case Study Carousel Logic
+        let currentSlide = 0;
+        function moveCarousel(direction) {
+            const track = document.getElementById('carouselTrack');
+            const slides = track.children;
+            // Determine how many items are visible based on screen size
+            let visibleItems = 1;
+            if (window.innerWidth >= 768) visibleItems = 2;
+            if (window.innerWidth >= 1024) visibleItems = 3;
+            
+            const maxSlide = slides.length - visibleItems;
+
+            currentSlide += direction;
+            
+            // Loop boundaries
+            if (currentSlide > maxSlide) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = maxSlide;
+
+            // Calculate translation based on gap and item width
+            const itemWidth = 100 / visibleItems;
+            track.style.transform = `translateX(-${currentSlide * itemWidth}%)`;
+        }
+        
+        // Auto rotate carousel slightly
+        setInterval(() => {
+             // Only auto-rotate on desktop to avoid annoyance on mobile
+            if(window.innerWidth > 768) moveCarousel(1);
+        }, 5000);
+
+        // 3. Corporate Budget Calculator
+        const corpType = document.getElementById('corpType');
+        const corpGuests = document.getElementById('corpGuests');
+        const corpAddons = document.querySelectorAll('.corpAddon');
+        const corpEstimate = document.getElementById('corpEstimate');
+
+        function calculateCorpBudget() {
+            let baseRate = parseInt(corpType.value);
+            let guests = parseInt(corpGuests.value) || 0; // fallback to 0 if empty
+            
+            let total = baseRate * guests;
+            
+            corpAddons.forEach(addon => {
+                if(addon.checked) total += parseInt(addon.value);
+            });
+            
+            corpEstimate.innerText = total.toLocaleString('en-IN');
+        }
+
+        corpType.addEventListener('change', calculateCorpBudget);
+        corpGuests.addEventListener('input', calculateCorpBudget);
+        corpAddons.forEach(addon => addon.addEventListener('change', calculateCorpBudget));
+
+        // 4. Form Submission Mock
+        document.getElementById('corporateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Submit RFP';
+                btn.disabled = false;
+                this.reset();
+                document.getElementById('corpFormSuccess').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('corpFormSuccess').classList.add('hidden');
+                }, 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

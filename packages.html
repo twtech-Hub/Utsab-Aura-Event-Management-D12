@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages & Pricing | Utsab Aura Bangladesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        festive: {
+                            red: '#991b1b',
+                            gold: '#d97706',
+                            green: '#065f46',
+                            cream: '#fffbeb',
+                            dark: '#1c1917',
+                            slate: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fffbeb; }
+        ::-webkit-scrollbar-thumb { background: #d97706; border-radius: 4px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Table styles for the matrix */
+        .matrix-table th { background: #1c1917; color: #fff; padding: 16px; text-align: left; }
+        .matrix-table td { padding: 16px; border-bottom: 1px solid #e5e7eb; }
+        .matrix-table tr:hover td { background: #f9fafb; }
+        
+        /* Tab transitions */
+        .matrix-tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .matrix-tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-50 text-festive-dark font-sans pb-24 selection:bg-festive-gold selection:text-white">
+
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-xl border border-gray-200 shadow-2xl rounded-full px-4 py-3 z-50 flex items-center gap-2 md:gap-6 w-[95%] md:w-auto overflow-x-auto hide-scrollbar">
+        <a href="index.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Home</span>
+        </a>
+        <a href="weddings.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-ring text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Weddings</span>
+        </a>
+        <a href="corporate.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-briefcase text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Corporate</span>
+        </a>
+        <a href="social.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-champagne-glasses text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Social</span>
+        </a>
+        <a href="venues.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-map-location-dot text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Venues</span>
+        </a>
+        <a href="gallery.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-image text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Gallery</span>
+        </a>
+        <a href="packages.html" class="flex flex-col items-center p-2 text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-tags text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Packages</span>
+        </a>
+        <a href="about.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-users text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">About</span>
+        </a>
+        <a href="contact.html" class="flex flex-col items-center p-2 bg-festive-gold text-festive-dark rounded-full hover:bg-festive-dark hover:text-white transition-colors min-w-[60px]">
+            <i class="fa-solid fa-paper-plane text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Book</span>
+        </a>
+    </nav>
+
+    <section class="pt-24 pb-16 px-6 max-w-4xl mx-auto text-center">
+        <span class="bg-festive-gold/20 text-festive-gold px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6 inline-block">Transparent Pricing</span>
+        <h1 class="text-5xl md:text-7xl font-serif text-festive-dark mb-6 leading-tight">No Hidden Costs. <br><span class="italic text-gray-400">Just Pure Magic.</span></h1>
+        <p class="text-gray-600 text-lg md:text-xl leading-relaxed">We believe in upfront pricing. Explore our curated tiers designed for the Bangladeshi market, from intimate gatherings to royal mega-events.</p>
+    </section>
+
+    <section class="py-16 bg-white border-y border-gray-200 shadow-sm relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+                <div>
+                    <h2 class="text-4xl font-serif text-festive-red mb-2">Wedding Packages</h2>
+                    <p class="text-gray-500">Base decor + Per-head premium catering (BDT).</p>
+                </div>
+                <div class="bg-festive-cream p-4 rounded-2xl border border-festive-gold/30 min-w-[300px]">
+                    <label class="flex justify-between font-bold text-festive-dark mb-2 text-sm">
+                        <span>Adjust Guest Count:</span>
+                        <span id="weddingGuestLabel" class="text-festive-red text-lg">300</span>
+                    </label>
+                    <input type="range" id="weddingGuestSlider" min="100" max="1500" step="50" value="300" class="w-full accent-festive-red">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white border border-gray-200 rounded-[2rem] p-8 shadow-sm hover:shadow-xl transition-shadow relative overflow-hidden">
+                    <h3 class="text-2xl font-serif font-bold text-festive-dark mb-2">The Classic Biye</h3>
+                    <p class="text-gray-500 text-sm mb-6 h-10">Elegant traditional decor and authentic kacchi feast.</p>
+                    <div class="mb-6">
+                        <span class="text-gray-400 text-sm font-bold uppercase tracking-widest">Estimated Total</span>
+                        <h4 class="text-4xl font-bold text-festive-dark mt-1">৳ <span class="wedding-price" data-base="150000" data-perhead="1200">510,000</span></h4>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-gray-700">
+                        <li><i class="fa-solid fa-check text-festive-green mr-2"></i> Standard Stage Decor (Faux Florals)</li>
+                        <li><i class="fa-solid fa-check text-festive-green mr-2"></i> Standard Lighting & Sound</li>
+                        <li><i class="fa-solid fa-check text-festive-green mr-2"></i> Premium Kacchi Biryani Menu</li>
+                        <li><i class="fa-solid fa-check text-festive-green mr-2"></i> 2 Event Managers</li>
+                    </ul>
+                    <a href="#quoteBuilder" class="block w-full text-center border-2 border-festive-dark text-festive-dark font-bold py-3 rounded-xl hover:bg-festive-dark hover:text-white transition">Select Classic</a>
+                </div>
+
+                <div class="bg-festive-dark border border-festive-gold rounded-[2rem] p-8 shadow-2xl relative transform md:-translate-y-4">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 bg-festive-gold text-white px-4 py-1 rounded-b-lg text-xs font-bold tracking-widest uppercase">Most Popular</div>
+                    <h3 class="text-2xl font-serif font-bold text-festive-gold mb-2 mt-4">The Premium Aura</h3>
+                    <p class="text-gray-400 text-sm mb-6 h-10">Bespoke thematic decor and grand buffet options.</p>
+                    <div class="mb-6">
+                        <span class="text-gray-500 text-sm font-bold uppercase tracking-widest">Estimated Total</span>
+                        <h4 class="text-4xl font-bold text-white mt-1">৳ <span class="wedding-price" data-base="300000" data-perhead="1800">840,000</span></h4>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-gray-300">
+                        <li><i class="fa-solid fa-check text-festive-gold mr-2"></i> Custom Thematic Stage (Real Florals)</li>
+                        <li><i class="fa-solid fa-check text-festive-gold mr-2"></i> Intelligent Lighting & DJ Setup</li>
+                        <li><i class="fa-solid fa-check text-festive-gold mr-2"></i> 5-Item Fusion Buffet Menu</li>
+                        <li><i class="fa-solid fa-check text-festive-gold mr-2"></i> Photo Booth & Prop Station</li>
+                        <li><i class="fa-solid fa-check text-festive-gold mr-2"></i> 5 Dedicated Event Managers</li>
+                    </ul>
+                    <a href="#quoteBuilder" class="block w-full text-center bg-festive-gold text-festive-dark font-bold py-3 rounded-xl hover:bg-white transition">Select Premium</a>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-[2rem] p-8 shadow-sm hover:shadow-xl transition-shadow relative overflow-hidden">
+                    <h3 class="text-2xl font-serif font-bold text-festive-dark mb-2">The Royal Darbar</h3>
+                    <p class="text-gray-500 text-sm mb-6 h-10">Uncompromised luxury, celebrity hosts, and massive setups.</p>
+                    <div class="mb-6">
+                        <span class="text-gray-400 text-sm font-bold uppercase tracking-widest">Estimated Total</span>
+                        <h4 class="text-4xl font-bold text-festive-dark mt-1">৳ <span class="wedding-price" data-base="800000" data-perhead="3000">1,700,000</span></h4>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-gray-700">
+                        <li><i class="fa-solid fa-check text-festive-green mr-2"></i> Mega Stage & Ceiling Installations</li>
+                        <li><i class="fa-solid fa-check text-festive-green mr-2"></i> Concert-grade AV & LED Screens</li>
+                        <li><i class="fa-solid fa-check text-festive-green mr-2"></i> 10+ Item Live Cooking Stations</li>
+                        <li><i class="fa-solid fa-check text-festive-green mr-2"></i> Celebrity / VIP Protocol Management</li>
+                    </ul>
+                    <a href="#quoteBuilder" class="block w-full text-center border-2 border-festive-dark text-festive-dark font-bold py-3 rounded-xl hover:bg-festive-dark hover:text-white transition">Select Royal</a>
+                </div>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-6">*Venue rental fees are NOT included in these estimates and vary by location.</p>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-festive-slate mb-12 text-center">B2B & Corporate Modules</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200">
+                    <div class="md:w-2/5 bg-festive-slate p-8 text-white flex flex-col justify-center">
+                        <i class="fa-solid fa-microphone-lines text-3xl text-festive-gold mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Seminar / AGM</h3>
+                        <p class="text-sm text-gray-300">Starts at ৳300,000</p>
+                    </div>
+                    <div class="md:w-3/5 p-8">
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li><i class="fa-solid fa-circle-check text-festive-slate mr-2"></i> Stage Backdrop & Podium Branding</li>
+                            <li><i class="fa-solid fa-circle-check text-festive-slate mr-2"></i> PA Sound System + 4 Cordless Mics</li>
+                            <li><i class="fa-solid fa-circle-check text-festive-slate mr-2"></i> Digital Registration Desk Setup</li>
+                            <li><i class="fa-solid fa-circle-check text-festive-slate mr-2"></i> Executive Lunch Boxes (up to 200 pax)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200">
+                    <div class="md:w-2/5 bg-festive-dark p-8 text-white flex flex-col justify-center">
+                        <i class="fa-solid fa-rocket text-3xl text-festive-gold mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Product Launch</h3>
+                        <p class="text-sm text-gray-300">Starts at ৳600,000</p>
+                    </div>
+                    <div class="md:w-3/5 p-8">
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li><i class="fa-solid fa-circle-check text-festive-slate mr-2"></i> 300 sq ft P3 LED Video Wall</li>
+                            <li><i class="fa-solid fa-circle-check text-festive-slate mr-2"></i> Intelligent Kinetic Lighting</li>
+                            <li><i class="fa-solid fa-circle-check text-festive-slate mr-2"></i> Reveal Mechanism (Kabuki drop/Hydraulic)</li>
+                            <li><i class="fa-solid fa-circle-check text-festive-slate mr-2"></i> Premium High-Tea (up to 300 pax)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-festive-cream border-y border-festive-gold/20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-serif mb-8 text-festive-dark">Quick Party Deals</h2>
+            <div class="flex flex-wrap justify-center gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 w-64">
+                    <h4 class="font-bold text-lg mb-1">Kids Themed Birthday</h4>
+                    <p class="text-festive-red font-bold text-2xl mb-4">৳ 45,000</p>
+                    <p class="text-xs text-gray-500">Backdrop, Balloons, Cake Table, Magician (Excl. Food).</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 w-64">
+                    <h4 class="font-bold text-lg mb-1">Rooftop DJ Setup</h4>
+                    <p class="text-festive-red font-bold text-2xl mb-4">৳ 75,000</p>
+                    <p class="text-xs text-gray-500">Pro DJ, Sound System, Club Lighting, Neon Props.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 w-64">
+                    <h4 class="font-bold text-lg mb-1">Intimate Anniversary</h4>
+                    <p class="text-festive-red font-bold text-2xl mb-4">৳ 60,000</p>
+                    <p class="text-xs text-gray-500">Floral Arch, Acoustic Singer, Romantic Table Setup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif mb-4">The Detailed Matrix</h2>
+                <p class="text-gray-600">See exactly what you're paying for in our Wedding tiers.</p>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-2xl shadow-lg border border-gray-200 hide-scrollbar">
+                <table class="w-full matrix-table text-sm">
+                    <thead>
+                        <tr>
+                            <th class="w-1/4">Feature / Service</th>
+                            <th class="w-1/4 bg-gray-50 text-festive-dark border-l border-gray-200">Classic Biye</th>
+                            <th class="w-1/4 bg-festive-gold text-festive-dark border-l border-white/20">Premium Aura</th>
+                            <th class="w-1/4 bg-gray-50 text-festive-dark border-l border-gray-200">Royal Darbar</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700">
+                        <tr>
+                            <td class="font-bold">Stage Decor</td>
+                            <td class="border-l border-gray-200">Faux Florals & Draping</td>
+                            <td class="border-l border-gray-200 font-bold text-festive-dark bg-yellow-50/50">Real Florals & Custom Props</td>
+                            <td class="border-l border-gray-200">Imported Flowers & 3D Structures</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Catering Layout</td>
+                            <td class="border-l border-gray-200">Basic Buffet Line</td>
+                            <td class="border-l border-gray-200 bg-yellow-50/50">Premium Chafing Dishes</td>
+                            <td class="border-l border-gray-200">Live Cooking & Carving Stations</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Audio Visual</td>
+                            <td class="border-l border-gray-200">Standard PA System</td>
+                            <td class="border-l border-gray-200 bg-yellow-50/50">Line Array + DJ Setup</td>
+                            <td class="border-l border-gray-200">Concert Sound + LED Walls</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Event Managers</td>
+                            <td class="border-l border-gray-200">2 Personnel</td>
+                            <td class="border-l border-gray-200 bg-yellow-50/50">5 Personnel</td>
+                            <td class="border-l border-gray-200">10+ Personnel & Walkie-Talkie Comm</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Photography Support</td>
+                            <td class="border-l border-gray-200">Basic Photo Backdrop</td>
+                            <td class="border-l border-gray-200 bg-yellow-50/50">360 Booth or Dedicated Prop Zone</td>
+                            <td class="border-l border-gray-200">Cinematic Drone & Cranes Permitted</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-dark text-white">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row gap-12">
+            <div class="md:w-2/3">
+                <h2 class="text-4xl font-serif mb-4 text-festive-gold">A La Carte Upgrades</h2>
+                <p class="text-gray-400 mb-8">Want to customize? Add extra flair to any base package.</p>
+                
+                <div class="space-y-3">
+                    <label class="flex justify-between items-center p-4 bg-white/5 border border-white/10 rounded-xl cursor-pointer hover:bg-white/10 transition">
+                        <div class="flex items-center gap-4">
+                            <input type="checkbox" class="addon-check w-5 h-5 accent-festive-gold" value="45000">
+                            <div>
+                                <h4 class="font-bold">Cinematic Wedding Film</h4>
+                                <p class="text-xs text-gray-400">Partnered with top BD cinematographers.</p>
+                            </div>
+                        </div>
+                        <span class="font-bold text-festive-gold">+৳ 45,000</span>
+                    </label>
+                    <label class="flex justify-between items-center p-4 bg-white/5 border border-white/10 rounded-xl cursor-pointer hover:bg-white/10 transition">
+                        <div class="flex items-center gap-4">
+                            <input type="checkbox" class="addon-check w-5 h-5 accent-festive-gold" value="25000">
+                            <div>
+                                <h4 class="font-bold">Live Acoustic Band</h4>
+                                <p class="text-xs text-gray-400">3-hour set for dinner/reception.</p>
+                            </div>
+                        </div>
+                        <span class="font-bold text-festive-gold">+৳ 25,000</span>
+                    </label>
+                    <label class="flex justify-between items-center p-4 bg-white/5 border border-white/10 rounded-xl cursor-pointer hover:bg-white/10 transition">
+                        <div class="flex items-center gap-4">
+                            <input type="checkbox" class="addon-check w-5 h-5 accent-festive-gold" value="15000">
+                            <div>
+                                <h4 class="font-bold">Custom Neon Signs</h4>
+                                <p class="text-xs text-gray-400">Your hashtag or names in neon (yours to keep).</p>
+                            </div>
+                        </div>
+                        <span class="font-bold text-festive-gold">+৳ 15,000</span>
+                    </label>
+                    <label class="flex justify-between items-center p-4 bg-white/5 border border-white/10 rounded-xl cursor-pointer hover:bg-white/10 transition">
+                        <div class="flex items-center gap-4">
+                            <input type="checkbox" class="addon-check w-5 h-5 accent-festive-gold" value="60000">
+                            <div>
+                                <h4 class="font-bold">Drone Show (Mini)</h4>
+                                <p class="text-xs text-gray-400">Outdoor venues only. 50 drones.</p>
+                            </div>
+                        </div>
+                        <span class="font-bold text-festive-gold">+৳ 60,000</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="md:w-1/3">
+                <div class="bg-black/50 p-8 rounded-3xl border border-white/10 sticky top-10">
+                    <h3 class="text-xl font-bold mb-6 border-b border-white/20 pb-4">Upgrades Total</h3>
+                    <div class="flex justify-between items-end mb-8">
+                        <span class="text-gray-400 uppercase text-sm tracking-widest">Extra Cost:</span>
+                        <span class="text-4xl font-bold text-white">৳ <span id="addonTotal">0</span></span>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-6">Select items on the left to see the added cost. Mention these upgrades in your quote request.</p>
+                    <button onclick="document.getElementById('quoteBuilder').scrollIntoView()" class="w-full bg-festive-gold text-festive-dark font-bold py-3 rounded-xl hover:bg-white transition shadow-[0_0_15px_rgba(217,119,6,0.3)]">Add to My Quote</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-serif text-center mb-12">Payment & Policies</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-gray-50 rounded-2xl">
+                    <i class="fa-solid fa-handshake text-4xl text-festive-slate mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Booking Policy</h4>
+                    <p class="text-sm text-gray-600">50% advance to lock dates and begin 3D designs. 30% a week prior. 20% on the event day.</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-2xl">
+                    <i class="fa-regular fa-credit-card text-4xl text-festive-slate mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">0% EMI Available</h4>
+                    <p class="text-sm text-gray-600">Up to 6 months 0% EMI available on City Bank, BRAC Bank, and EBL credit cards.</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-2xl">
+                    <i class="fa-solid fa-mobile-screen-button text-4xl text-festive-slate mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Digital Payments</h4>
+                    <p class="text-sm text-gray-600">We accept bank transfers, bKash, and all major cards securely via SSLCommerz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-festive-red text-white">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center text-3xl shrink-0"><i class="fa-solid fa-snowflake"></i></div>
+                <div>
+                    <h3 class="text-2xl font-bold font-serif">Winter Wedding Offer 2026</h3>
+                    <p class="text-white/80 text-sm">Book Holud + Reception together and get a Free 360° Photo Booth.</p>
+                </div>
+            </div>
+            <button onclick="document.getElementById('quoteBuilder').scrollIntoView()" class="bg-white text-festive-red px-6 py-2 rounded-full font-bold hover:bg-festive-dark hover:text-white transition whitespace-nowrap">Claim Offer</button>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-center mb-12">Pricing FAQs</h2>
+            <div class="space-y-4">
+                <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="pkg-faq-btn w-full text-left px-6 py-4 bg-white font-bold flex justify-between items-center focus:outline-none">
+                        <span>Are venue charges included in the package?</span>
+                        <i class="fa-solid fa-plus text-festive-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="pkg-faq-content hidden px-6 py-4 text-gray-600 bg-gray-50 border-t border-gray-100">
+                        No. Hall rental fees vary wildly (from ৳50,000 to ৳500,000+) based on location (ICCB vs local hall). Our packages cover Decor, Event Management, and Catering.
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="pkg-faq-btn w-full text-left px-6 py-4 bg-white font-bold flex justify-between items-center focus:outline-none">
+                        <span>What if my guest count changes at the last minute?</span>
+                        <i class="fa-solid fa-plus text-festive-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="pkg-faq-content hidden px-6 py-4 text-gray-600 bg-gray-50 border-t border-gray-100">
+                        We finalize the exact guest count 48 hours before the event. We always prepare 10% extra food as a buffer, but significant changes need prior notice.
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                    <button class="pkg-faq-btn w-full text-left px-6 py-4 bg-white font-bold flex justify-between items-center focus:outline-none">
+                        <span>Do you charge a separate agency fee?</span>
+                        <i class="fa-solid fa-plus text-festive-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="pkg-faq-content hidden px-6 py-4 text-gray-600 bg-gray-50 border-t border-gray-100">
+                        Our agency management fee (usually 10-15%) is already baked into the package prices listed above. There are no hidden service charges on top of the final quote.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white text-center border-y border-gray-200">
+        <h3 class="text-xs text-gray-400 uppercase tracking-[0.2em] font-bold mb-6">Certified & Secured By</h3>
+        <div class="flex justify-center gap-8 opacity-50 grayscale">
+            <div class="flex flex-col items-center"><i class="fa-solid fa-lock text-3xl mb-1"></i><span class="text-xs font-bold">SSLCommerz</span></div>
+            <div class="flex flex-col items-center"><i class="fa-solid fa-shield-halved text-3xl mb-1"></i><span class="text-xs font-bold">BD Trade License</span></div>
+            <div class="flex flex-col items-center"><i class="fa-solid fa-award text-3xl mb-1"></i><span class="text-xs font-bold">BASIS Member</span></div>
+        </div>
+    </section>
+
+    <section id="quoteBuilder" class="py-24 px-6 bg-festive-dark text-white relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-festive-gold rounded-full blur-[120px] opacity-20"></div>
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-16 relative z-10">
+            <div class="md:w-1/3">
+                <h2 class="text-4xl font-serif mb-6 text-festive-gold">Request a Custom Quote</h2>
+                <p class="text-gray-400 mb-8 leading-relaxed">Loved a package but want to tweak it? Fill out this form and our pricing team will send you a detailed, transparent BDT breakdown in PDF format within 24 hours.</p>
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+                    <p class="font-serif italic text-gray-300 text-sm">"The quote they gave me on day 1 was exactly what I paid on day 30. Zero surprise charges."</p>
+                    <p class="text-festive-gold font-bold text-xs mt-2">- Salman F.</p>
+                </div>
+            </div>
+            
+            <div class="md:w-2/3 bg-white text-festive-dark rounded-[2rem] p-8 shadow-2xl">
+                <form id="quoteForm" class="space-y-5">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" required placeholder="Full Name" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-gold">
+                        <input type="tel" required placeholder="Phone Number" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-gold">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <select class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-gold text-gray-600">
+                            <option value="">Base Package Interest...</option>
+                            <option>Classic Biye</option>
+                            <option>Premium Aura</option>
+                            <option>Royal Darbar</option>
+                            <option>Corporate / Custom</option>
+                        </select>
+                        <input type="number" placeholder="Est. Guest Count" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-gold">
+                    </div>
+                    <textarea rows="3" placeholder="List any upgrades you want (e.g. Neon signs, Drone show, specific venue...)" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-gold"></textarea>
+                    <button type="submit" class="w-full bg-festive-dark text-white font-bold py-4 rounded-xl hover:bg-festive-gold transition-colors shadow-lg">Generate My Quote</button>
+                    <p id="quoteFormSuccess" class="hidden text-festive-green font-bold text-center mt-2">Request received! Check your email/WhatsApp soon.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-festive-dark pt-16 pb-32 text-white/70 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12 mb-8">
+            <div class="col-span-1 md:col-span-2">
+                <h2 class="text-3xl font-serif text-festive-gold mb-4">Utsab Aura</h2>
+                <p class="max-w-sm">Elevating the standard of event management in Bangladesh. We bring your dreams to reality with precision and elegance.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="weddings.html" class="hover:text-festive-gold transition">Weddings</a></li>
+                    <li><a href="corporate.html" class="hover:text-festive-gold transition">Corporate</a></li>
+                    <li><a href="venues.html" class="hover:text-festive-gold transition">Venues</a></li>
+                    <li><a href="packages.html" class="text-festive-gold transition">Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Social</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-gold transition text-white hover:text-black"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-gold transition text-white hover:text-black"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-gold transition text-white hover:text-black"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm">
+            <p>&copy; 2026 Utsab Aura Bangladesh. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Dynamic Wedding Pricing Engine
+        const weddingGuestSlider = document.getElementById('weddingGuestSlider');
+        const weddingGuestLabel = document.getElementById('weddingGuestLabel');
+        const weddingPrices = document.querySelectorAll('.wedding-price');
+
+        function updateWeddingPrices() {
+            let guests = parseInt(weddingGuestSlider.value);
+            weddingGuestLabel.innerText = guests;
+
+            weddingPrices.forEach(priceSpan => {
+                let base = parseInt(priceSpan.getAttribute('data-base'));
+                let perHead = parseInt(priceSpan.getAttribute('data-perhead'));
+                
+                let total = base + (guests * perHead);
+                priceSpan.innerText = total.toLocaleString('en-IN');
+            });
+        }
+
+        weddingGuestSlider.addEventListener('input', updateWeddingPrices);
+        // Initial run
+        updateWeddingPrices();
+
+        // 2. A La Carte Add-on Calculator
+        const addonChecks = document.querySelectorAll('.addon-check');
+        const addonTotal = document.getElementById('addonTotal');
+
+        function updateAddons() {
+            let total = 0;
+            addonChecks.forEach(check => {
+                if(check.checked) {
+                    total += parseInt(check.value);
+                }
+            });
+            addonTotal.innerText = total.toLocaleString('en-IN');
+        }
+
+        addonChecks.forEach(check => {
+            check.addEventListener('change', updateAddons);
+        });
+
+        // 3. Pricing FAQ Accordion
+        const faqBtns = document.querySelectorAll('.pkg-faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                
+                // Toggle current
+                content.classList.toggle('hidden');
+                if(content.classList.contains('hidden')) {
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // 4. Form Submission Mock
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Generate My Quote';
+                btn.disabled = false;
+                this.reset();
+                document.getElementById('quoteFormSuccess').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('quoteFormSuccess').classList.add('hidden');
+                }, 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

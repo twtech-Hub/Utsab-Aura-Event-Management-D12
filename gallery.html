@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Utsab Aura Bangladesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        festive: {
+                            red: '#991b1b',
+                            gold: '#d97706',
+                            cream: '#fffbeb',
+                            dark: '#0a0a0a', /* Deepest black for gallery */
+                            charcoal: '#171717',
+                            slate: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #d97706; border-radius: 4px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Masonry & Lightbox Styles */
+        .masonry-grid { column-count: 1; column-gap: 1rem; }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1rem; transition: transform 0.3s ease, opacity 0.5s ease; cursor: pointer; }
+        .masonry-item:hover { transform: scale(1.02); z-index: 10; position: relative; }
+        .gallery-hidden { display: none; }
+        
+        /* Before/After Slider */
+        .ba-container { position: relative; width: 100%; height: 500px; overflow: hidden; border-radius: 2rem; }
+        .ba-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .ba-overlay { position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; border-right: 4px solid #d97706; }
+        .ba-overlay img { width: 100vw; max-width: none; height: 100%; object-fit: cover; }
+        @media (min-width: 768px) { .ba-overlay img { width: 1000px; /* matched to container max-width */ } }
+        .ba-slider { position: absolute; -webkit-appearance: none; appearance: none; width: 100%; height: 100%; background: transparent; outline: none; margin: 0; z-index: 20; cursor: ew-resize; }
+        .ba-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 40px; height: 40px; border-radius: 50%; background: #d97706; cursor: ew-resize; box-shadow: 0 0 10px rgba(0,0,0,0.5); border: 4px solid white; }
+    </style>
+</head>
+<body class="bg-festive-dark text-white font-sans pb-24 selection:bg-festive-gold selection:text-black">
+
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl rounded-full px-4 py-3 z-50 flex items-center gap-2 md:gap-6 w-[95%] md:w-auto overflow-x-auto hide-scrollbar">
+        <a href="index.html" class="flex flex-col items-center p-2 text-white/50 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Home</span>
+        </a>
+        <a href="weddings.html" class="flex flex-col items-center p-2 text-white/50 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-ring text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Weddings</span>
+        </a>
+        <a href="corporate.html" class="flex flex-col items-center p-2 text-white/50 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-briefcase text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Corporate</span>
+        </a>
+        <a href="social.html" class="flex flex-col items-center p-2 text-white/50 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-champagne-glasses text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Social</span>
+        </a>
+        <a href="venues.html" class="flex flex-col items-center p-2 text-white/50 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-map-location-dot text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Venues</span>
+        </a>
+        <a href="gallery.html" class="flex flex-col items-center p-2 text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-image text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Gallery</span>
+        </a>
+        <a href="packages.html" class="flex flex-col items-center p-2 text-white/50 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-tags text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Packages</span>
+        </a>
+        <a href="about.html" class="flex flex-col items-center p-2 text-white/50 hover:text-festive-gold transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-users text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">About</span>
+        </a>
+        <a href="contact.html" class="flex flex-col items-center p-2 bg-festive-gold text-festive-dark rounded-full hover:bg-white transition-colors min-w-[60px]">
+            <i class="fa-solid fa-paper-plane text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Book</span>
+        </a>
+    </nav>
+
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden flex flex-col items-center justify-center backdrop-blur-sm transition-opacity">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl hover:text-festive-gold transition"><i class="fa-solid fa-xmark"></i></button>
+        <img id="lightbox-img" src="" class="max-h-[85vh] max-w-[90vw] object-contain rounded-lg shadow-2xl" alt="Enlarged view">
+        <p id="lightbox-caption" class="text-white mt-4 font-serif text-xl tracking-wide"></p>
+    </div>
+
+    <section class="h-[70vh] flex flex-col justify-center items-center text-center px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2000')] bg-cover bg-center opacity-20 filter blur-sm"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-festive-dark via-transparent to-festive-dark"></div>
+        <div class="z-10 relative mt-16">
+            <span class="text-festive-gold tracking-[0.4em] uppercase text-xs md:text-sm font-bold block mb-4">The Portfolio</span>
+            <h1 class="text-5xl md:text-8xl font-serif mb-6 leading-tight">Masterpieces of <br><span class="italic text-white/50">Celebration.</span></h1>
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg">A visual journey through the most breathtaking weddings, immersive corporate galas, and vibrant parties across Bangladesh.</p>
+        </div>
+    </section>
+
+    <section class="py-12 px-6">
+        <div class="max-w-6xl mx-auto relative rounded-[2rem] overflow-hidden shadow-[0_0_50px_rgba(217,119,6,0.15)] group cursor-pointer border border-white/10">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200" class="w-full h-[300px] md:h-[500px] object-cover group-hover:scale-105 transition-transform duration-700 opacity-70" alt="Video Thumbnail">
+            <div class="absolute inset-0 bg-black/40 flex flex-col justify-center items-center group-hover:bg-black/20 transition-colors">
+                <div class="w-20 h-20 md:w-24 md:h-24 bg-festive-gold/90 backdrop-blur rounded-full flex items-center justify-center text-3xl text-festive-dark shadow-2xl transform group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-play ml-2"></i>
+                </div>
+                <p class="mt-6 font-serif text-xl md:text-2xl tracking-widest uppercase font-bold text-white shadow-black drop-shadow-md">Play 2025 Showreel</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 max-w-7xl mx-auto border-t border-white/10">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-serif mb-8">Filter by Category</h2>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="filterGallery('all')" class="gal-btn active bg-festive-gold text-festive-dark px-6 py-2 rounded-full font-bold shadow-md transition">All Work</button>
+                <button onclick="filterGallery('wedding')" class="gal-btn bg-festive-charcoal text-gray-300 hover:text-white border border-white/10 hover:border-festive-gold px-6 py-2 rounded-full font-bold transition">Weddings</button>
+                <button onclick="filterGallery('corporate')" class="gal-btn bg-festive-charcoal text-gray-300 hover:text-white border border-white/10 hover:border-festive-gold px-6 py-2 rounded-full font-bold transition">Corporate</button>
+                <button onclick="filterGallery('social')" class="gal-btn bg-festive-charcoal text-gray-300 hover:text-white border border-white/10 hover:border-festive-gold px-6 py-2 rounded-full font-bold transition">Social</button>
+            </div>
+        </div>
+
+        <div class="masonry-grid" id="masonryGallery">
+            <div class="masonry-item wedding relative rounded-xl overflow-hidden group" onclick="openLightbox('https://images.unsplash.com/photo-1595963077755-3213c32e5bd0?q=80&w=800', 'Traditional Gaye Holud Stage')">
+                <img src="https://images.unsplash.com/photo-1595963077755-3213c32e5bd0?q=80&w=800" class="w-full object-cover" alt="Holud">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="font-serif text-xl text-festive-gold">Gaye Holud Setup <br><span class="text-sm font-sans text-gray-300">Dhaka</span></p>
+                </div>
+            </div>
+            <div class="masonry-item corporate relative rounded-xl overflow-hidden group" onclick="openLightbox('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=800', 'Tech Product Launch')">
+                <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=800" class="w-full object-cover" alt="Launch">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="font-serif text-xl text-festive-gold">Product Launch <br><span class="text-sm font-sans text-gray-300">BICC</span></p>
+                </div>
+            </div>
+            <div class="masonry-item wedding relative rounded-xl overflow-hidden group" onclick="openLightbox('https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?q=80&w=800', 'Royal Akdh Ceremony')">
+                <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?q=80&w=800" class="w-full object-cover" alt="Biye">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="font-serif text-xl text-festive-gold">Royal Akdh <br><span class="text-sm font-sans text-gray-300">Sylhet</span></p>
+                </div>
+            </div>
+            <div class="masonry-item social relative rounded-xl overflow-hidden group" onclick="openLightbox('https://images.unsplash.com/photo-1530103862676-de8892ebe68e?q=80&w=800', 'Neon Birthday Party')">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8892ebe68e?q=80&w=800" class="w-full object-cover" alt="Party">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="font-serif text-xl text-festive-gold">Neon 21st Birthday <br><span class="text-sm font-sans text-gray-300">Banani</span></p>
+                </div>
+            </div>
+            <div class="masonry-item wedding relative rounded-xl overflow-hidden group" onclick="openLightbox('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800', 'Crystal Reception Decor')">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800" class="w-full object-cover" alt="Reception">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="font-serif text-xl text-festive-gold">Crystal Reception <br><span class="text-sm font-sans text-gray-300">Radisson Blu</span></p>
+                </div>
+            </div>
+            <div class="masonry-item corporate relative rounded-xl overflow-hidden group" onclick="openLightbox('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800', 'Corporate AGM Setup')">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800" class="w-full object-cover" alt="AGM">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                    <p class="font-serif text-xl text-festive-gold">Banking AGM <br><span class="text-sm font-sans text-gray-300">ICCB</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-charcoal text-center px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-serif mb-4 text-festive-gold">The Transformation</h2>
+            <p class="text-gray-400 mb-12">Drag the slider to see how we turn empty spaces into magical venues.</p>
+            
+            <div class="ba-container shadow-2xl mx-auto max-w-[1000px] border border-white/10">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1000" class="ba-image" alt="After Decor">
+                <div class="ba-overlay" id="baOverlay">
+                    <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=1000" id="baImgInside" alt="Before Empty Hall">
+                </div>
+                <input type="range" min="0" max="100" value="50" class="ba-slider" id="baSlider">
+            </div>
+            <div class="flex justify-between max-w-[1000px] mx-auto mt-4 text-sm font-bold uppercase tracking-widest text-gray-500">
+                <span>Before (Empty Hall)</span>
+                <span>After (Utsab Aura Magic)</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-serif mb-4">God is in the Details</h2>
+            <p class="text-gray-400">It's the little things that make an event perfect.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=400" class="w-full h-48 object-cover rounded-xl grayscale hover:grayscale-0 transition duration-500" alt="Detail 1">
+            <img src="https://images.unsplash.com/photo-1513442542250-854d436a73f2?q=80&w=400" class="w-full h-48 object-cover rounded-xl grayscale hover:grayscale-0 transition duration-500" alt="Detail 2">
+            <img src="https://images.unsplash.com/photo-1505932794465-147d1f1b2c97?q=80&w=400" class="w-full h-48 object-cover rounded-xl grayscale hover:grayscale-0 transition duration-500" alt="Detail 3">
+            <img src="https://images.unsplash.com/photo-1606214306359-251f22497621?q=80&w=400" class="w-full h-48 object-cover rounded-xl grayscale hover:grayscale-0 transition duration-500" alt="Detail 4">
+        </div>
+    </section>
+
+    <section class="py-0 relative h-[60vh] flex items-center justify-center">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2000')] bg-cover bg-fixed bg-center opacity-30 grayscale"></div>
+        <div class="absolute inset-0 bg-festive-dark/60"></div>
+        <div class="z-10 text-center px-4">
+            <i class="fa-solid fa-hard-hat text-4xl text-festive-gold mb-4"></i>
+            <h2 class="text-4xl md:text-6xl font-serif mb-4 text-white">Behind the Curtains</h2>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto leading-relaxed">While you sleep, our 200+ strong crew of carpenters, florists, and AV engineers are building castles. We own the supply chain, ensuring zero compromises on quality.</p>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-charcoal">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-serif text-center mb-16 text-festive-gold">Signature Aesthetics</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="relative h-80 rounded-2xl overflow-hidden group border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=600" class="w-full h-full object-cover transition duration-500" alt="Mughal">
+                    <div class="absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <h3 class="text-2xl font-serif text-white mb-4 border-b border-festive-gold pb-2">The Royal Darbar</h3>
+                        <div class="flex gap-2">
+                            <div class="w-8 h-8 rounded-full bg-[#8B0000] border-2 border-white"></div>
+                            <div class="w-8 h-8 rounded-full bg-[#D4AF37] border-2 border-white"></div>
+                            <div class="w-8 h-8 rounded-full bg-[#004B23] border-2 border-white"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-80 rounded-2xl overflow-hidden group border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600" class="w-full h-full object-cover transition duration-500" alt="Crystal">
+                    <div class="absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <h3 class="text-2xl font-serif text-white mb-4 border-b border-festive-gold pb-2">Crystal Elegance</h3>
+                        <div class="flex gap-2">
+                            <div class="w-8 h-8 rounded-full bg-[#FFFFFF] border-2 border-gray-400"></div>
+                            <div class="w-8 h-8 rounded-full bg-[#E0E0E0] border-2 border-gray-400"></div>
+                            <div class="w-8 h-8 rounded-full bg-[#B0C4DE] border-2 border-gray-400"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-80 rounded-2xl overflow-hidden group border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=600" class="w-full h-full object-cover transition duration-500" alt="Pastel">
+                    <div class="absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <h3 class="text-2xl font-serif text-white mb-4 border-b border-festive-gold pb-2">Summer Pastel</h3>
+                        <div class="flex gap-2">
+                            <div class="w-8 h-8 rounded-full bg-[#FFD1DC] border-2 border-white"></div>
+                            <div class="w-8 h-8 rounded-full bg-[#FFDFBA] border-2 border-white"></div>
+                            <div class="w-8 h-8 rounded-full bg-[#BAFFC9] border-2 border-white"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 max-w-6xl mx-auto border-y border-white/10">
+        <h2 class="text-4xl font-serif text-center mb-16 text-white">Pure Emotion</h2>
+        <div class="flex flex-col md:flex-row gap-8 items-center">
+            <div class="md:w-1/2 relative">
+                <div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-festive-gold"></div>
+                <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-4 border-r-4 border-festive-gold"></div>
+                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=800" class="w-full rounded-lg shadow-2xl relative z-10" alt="Candid">
+            </div>
+            <div class="md:w-1/2 md:pl-12">
+                <i class="fa-solid fa-quote-left text-4xl text-festive-gold/50 mb-4"></i>
+                <p class="text-xl md:text-2xl font-serif leading-relaxed italic text-gray-300 mb-6">"When I walked into the hall, I completely forgot about the stress of the last 6 months. It was exactly what I dreamed of as a little girl."</p>
+                <p class="font-bold text-festive-gold uppercase tracking-widest text-sm">- Sarah & Rameez</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-dark text-center overflow-hidden">
+        <h3 class="text-gray-400 text-sm uppercase tracking-widest mb-2 font-bold"><i class="fa-brands fa-instagram text-festive-gold mr-2"></i> @UtsabAura</h3>
+        <h2 class="text-3xl font-serif text-white mb-12">Join the Community</h2>
+        
+        <div class="flex space-x-4 animate-[marquee_20s_linear_infinite] whitespace-nowrap">
+            <div class="w-64 h-64 flex-shrink-0 bg-gray-800 rounded-xl overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=400" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" alt="IG1">
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition bg-black/40"><i class="fa-solid fa-heart text-white text-3xl"></i></div>
+            </div>
+            <div class="w-64 h-64 flex-shrink-0 bg-gray-800 rounded-xl overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=400" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" alt="IG2">
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition bg-black/40"><i class="fa-solid fa-heart text-white text-3xl"></i></div>
+            </div>
+            <div class="w-64 h-64 flex-shrink-0 bg-gray-800 rounded-xl overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=400" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" alt="IG3">
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition bg-black/40"><i class="fa-solid fa-heart text-white text-3xl"></i></div>
+            </div>
+            <div class="w-64 h-64 flex-shrink-0 bg-gray-800 rounded-xl overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=400" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" alt="IG4">
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition bg-black/40"><i class="fa-solid fa-heart text-white text-3xl"></i></div>
+            </div>
+            <div class="w-64 h-64 flex-shrink-0 bg-gray-800 rounded-xl overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=400" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" alt="IG1">
+            </div>
+            <div class="w-64 h-64 flex-shrink-0 bg-gray-800 rounded-xl overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=400" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" alt="IG2">
+            </div>
+        </div>
+        <style>
+            @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        </style>
+    </section>
+
+    <section class="py-24 bg-festive-charcoal">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-center mb-12 text-white">Media FAQ</h2>
+            <div class="space-y-4">
+                <div class="border border-white/10 rounded-xl overflow-hidden">
+                    <button class="media-faq-btn w-full text-left px-6 py-4 bg-black/30 text-white font-bold flex justify-between items-center focus:outline-none">
+                        <span>Do you provide photography services?</span>
+                        <i class="fa-solid fa-plus text-festive-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="media-faq-content hidden px-6 py-4 text-gray-400 bg-festive-dark border-t border-white/5">
+                        We partner with Bangladesh's elite wedding photographers (e.g., Kazi Riasat, Reminiscence). You can book them through us as part of a package or hire your own.
+                    </div>
+                </div>
+                <div class="border border-white/10 rounded-xl overflow-hidden">
+                    <button class="media-faq-btn w-full text-left px-6 py-4 bg-black/30 text-white font-bold flex justify-between items-center focus:outline-none">
+                        <span>Can we get raw footage of the event?</span>
+                        <i class="fa-solid fa-plus text-festive-gold transition-transform duration-300"></i>
+                    </button>
+                    <div class="media-faq-content hidden px-6 py-4 text-gray-400 bg-festive-dark border-t border-white/5">
+                        Yes, if you book our media partners through us, raw unedited hard drives can be handed over immediately post-event upon request.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-festive-gold text-festive-dark relative">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-5xl font-serif mb-6 text-black">Want to be in our next gallery?</h2>
+            <p class="text-gray-900 text-lg mb-10 max-w-2xl mx-auto">Let us design a visual masterpiece for your next event. Drop your number and we will bring the moodboards to you.</p>
+            
+            <form id="galleryCtaForm" class="flex flex-col md:flex-row gap-4 justify-center max-w-2xl mx-auto">
+                <input type="text" required placeholder="Your Name" class="w-full md:w-1/3 px-4 py-4 rounded-xl border-none focus:outline-none focus:ring-2 focus:ring-black">
+                <input type="tel" required placeholder="Phone (BD)" class="w-full md:w-1/3 px-4 py-4 rounded-xl border-none focus:outline-none focus:ring-2 focus:ring-black">
+                <button type="submit" class="w-full md:w-1/3 bg-black text-white font-bold py-4 rounded-xl hover:bg-festive-charcoal transition shadow-xl">Get Started</button>
+            </form>
+            <p id="galleryFormSuccess" class="hidden text-black font-bold text-center mt-4 text-lg">Thank you! We'll call you soon to create magic.</p>
+        </div>
+    </section>
+
+    <footer class="bg-black pt-16 pb-32 text-white/50">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12 mb-8">
+            <div class="col-span-1 md:col-span-2">
+                <h2 class="text-3xl font-serif text-festive-gold mb-4">Utsab Aura</h2>
+                <p class="max-w-sm">Elevating the standard of event management in Bangladesh. We bring your dreams to reality with precision and elegance.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="weddings.html" class="hover:text-festive-gold transition">Weddings</a></li>
+                    <li><a href="corporate.html" class="hover:text-festive-gold transition">Corporate</a></li>
+                    <li><a href="venues.html" class="hover:text-festive-gold transition">Venues</a></li>
+                    <li><a href="packages.html" class="hover:text-festive-gold transition">Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Social</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-gold transition text-white hover:text-black"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-gold transition text-white hover:text-black"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-gold transition text-white hover:text-black"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm">
+            <p>&copy; 2026 Utsab Aura Bangladesh. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightboxCaption.innerText = caption;
+            lightbox.classList.remove('hidden');
+            // Small delay to allow display:block before fading in opacity (if added later)
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightboxImg.src = '';
+        }
+
+        // Close on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+        });
+
+        // 2. Masonry Gallery Filter Logic
+        function filterGallery(category) {
+            // Buttons
+            document.querySelectorAll('.gal-btn').forEach(btn => {
+                btn.className = "gal-btn bg-festive-charcoal text-gray-300 hover:text-white border border-white/10 hover:border-festive-gold px-6 py-2 rounded-full font-bold transition";
+            });
+            event.currentTarget.className = "gal-btn active bg-festive-gold text-festive-dark px-6 py-2 rounded-full font-bold shadow-md transition";
+
+            // Items
+            const items = document.querySelectorAll('.masonry-item');
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.classList.remove('gallery-hidden');
+                    // Force reflow for fade in
+                    item.style.opacity = 0;
+                    setTimeout(() => { item.style.opacity = 1; }, 50);
+                } else {
+                    item.classList.add('gallery-hidden');
+                }
+            });
+        }
+
+        // 3. Before/After Slider Logic
+        const baSlider = document.getElementById('baSlider');
+        const baOverlay = document.getElementById('baOverlay');
+        const baImgInside = document.getElementById('baImgInside'); // Need to keep width static
+        const baContainer = document.querySelector('.ba-container');
+
+        // Dynamically fix the inside image width to match container width on resize
+        function resizeBAImage() {
+            baImgInside.style.width = baContainer.offsetWidth + 'px';
+        }
+        window.addEventListener('resize', resizeBAImage);
+        resizeBAImage(); // init
+
+        baSlider.addEventListener('input', (e) => {
+            // Update overlay width based on slider value (0 to 100)
+            baOverlay.style.width = e.target.value + '%';
+        });
+
+        // 4. FAQ Accordion Logic
+        const faqBtns = document.querySelectorAll('.media-faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                if(content.classList.contains('hidden')) {
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // 5. Form Submission Mock
+        document.getElementById('galleryCtaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Get Started';
+                btn.disabled = false;
+                this.reset();
+                document.getElementById('galleryFormSuccess').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('galleryFormSuccess').classList.add('hidden');
+                }, 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

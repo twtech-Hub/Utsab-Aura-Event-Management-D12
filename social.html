@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Events & Parties | Utsab Aura Bangladesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        festive: {
+                            red: '#991b1b',
+                            gold: '#d97706',
+                            green: '#065f46',
+                            cream: '#fffbeb',
+                            dark: '#1c1917',
+                            magenta: '#be185d', /* Added for party vibe */
+                            teal: '#0f766e' /* Added for party vibe */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fffbeb; }
+        ::-webkit-scrollbar-thumb { background: #be185d; border-radius: 4px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Flex-grow hover gallery */
+        .expand-card { flex: 1; transition: flex 0.5s ease; cursor: pointer; }
+        .expand-card:hover { flex: 3; }
+        
+        /* Polaroid styles for testimonials */
+        .polaroid { background: white; padding: 10px 10px 30px 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 10; }
+    </style>
+</head>
+<body class="bg-festive-cream text-festive-dark font-sans pb-24 selection:bg-festive-magenta selection:text-white">
+
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-xl border border-gray-200 shadow-2xl rounded-full px-4 py-3 z-50 flex items-center gap-2 md:gap-6 w-[95%] md:w-auto overflow-x-auto hide-scrollbar">
+        <a href="index.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-magenta transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Home</span>
+        </a>
+        <a href="weddings.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-magenta transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-ring text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Weddings</span>
+        </a>
+        <a href="corporate.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-magenta transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-briefcase text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Corporate</span>
+        </a>
+        <a href="social.html" class="flex flex-col items-center p-2 text-festive-magenta transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-champagne-glasses text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Social</span>
+        </a>
+        <a href="venues.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-magenta transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-map-location-dot text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Venues</span>
+        </a>
+        <a href="gallery.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-magenta transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-image text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Gallery</span>
+        </a>
+        <a href="packages.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-magenta transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-tags text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Packages</span>
+        </a>
+        <a href="about.html" class="flex flex-col items-center p-2 text-gray-500 hover:text-festive-magenta transition-transform hover:scale-110 min-w-[60px]">
+            <i class="fa-solid fa-users text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">About</span>
+        </a>
+        <a href="contact.html" class="flex flex-col items-center p-2 bg-festive-magenta text-white rounded-full hover:bg-festive-dark transition-colors min-w-[60px]">
+            <i class="fa-solid fa-paper-plane text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Book</span>
+        </a>
+    </nav>
+
+    <section class="h-screen p-4 flex flex-col md:flex-row gap-4 overflow-hidden pt-8">
+        <div class="md:w-1/3 flex flex-col justify-center px-6 md:px-12 z-10">
+            <h2 class="text-festive-magenta font-extrabold uppercase tracking-widest mb-4 text-sm md:text-base">Life's Milestones</h2>
+            <h1 class="text-5xl md:text-7xl font-serif leading-none mb-6 text-festive-dark">Celebrate <br><span class="italic text-festive-teal">Everything.</span></h1>
+            <p class="text-gray-600 text-lg mb-8">From grand 50th anniversaries to neon-lit DJ parties and magical kid's birthdays. We bring the fun to Dhaka.</p>
+            <button onclick="document.getElementById('party-builder').scrollIntoView()" class="bg-festive-dark text-white px-8 py-4 rounded-full font-bold hover:bg-festive-magenta transition-colors shadow-xl self-start">Build Your Party</button>
+        </div>
+        <div class="md:w-2/3 h-[60vh] md:h-full grid grid-cols-3 grid-rows-2 gap-4">
+            <div class="row-span-2 col-span-1 rounded-[2rem] overflow-hidden relative shadow-lg group">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8892ebe68e?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Party">
+            </div>
+            <div class="col-span-1 row-span-1 rounded-[2rem] overflow-hidden relative shadow-lg group">
+                <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Birthday">
+            </div>
+            <div class="col-span-1 row-span-1 rounded-[2rem] overflow-hidden relative shadow-lg group">
+                <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Anniversary">
+            </div>
+            <div class="col-span-2 row-span-1 rounded-[2rem] overflow-hidden relative shadow-lg group">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Concert">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-festive-magenta/10 rounded-full mb-8">
+            <i class="fa-solid fa-face-laugh-beam text-4xl text-festive-magenta"></i>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-serif mb-8 text-festive-dark">We don't do boring. We engineer the perfect vibe for your crowd.</h2>
+        <p class="text-gray-600 text-lg leading-relaxed">Whether it's a classy Golden Jubilee dinner at the Radisson or a chaotic, fun-filled superhero birthday party in your backyard, Utsab Aura handles the messy details so you can actually enjoy your own party.</p>
+    </section>
+
+    <section class="h-[70vh] flex gap-2 md:gap-4 px-4 pb-24 overflow-hidden">
+        <div class="expand-card relative rounded-3xl overflow-hidden group" onclick="window.location.href='#kids'">
+            <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=800" class="absolute inset-0 w-full h-full object-cover" alt="Kids Birthdays">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+                <h3 class="text-white text-2xl md:text-4xl font-serif font-bold mb-2">Kids Birthdays</h3>
+                <p class="text-white/0 group-hover:text-white/100 transition-opacity duration-300 text-sm md:text-base hidden md:block">Thematic setups, magicians, and bouncy castles.</p>
+            </div>
+        </div>
+        <div class="expand-card relative rounded-3xl overflow-hidden group">
+            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=800" class="absolute inset-0 w-full h-full object-cover" alt="Anniversaries">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+                <h3 class="text-white text-2xl md:text-4xl font-serif font-bold mb-2">Anniversaries</h3>
+                <p class="text-white/0 group-hover:text-white/100 transition-opacity duration-300 text-sm md:text-base hidden md:block">Elegant floral arrangements and intimate dining.</p>
+            </div>
+        </div>
+        <div class="expand-card relative rounded-3xl overflow-hidden group">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800" class="absolute inset-0 w-full h-full object-cover" alt="Private Parties">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+                <h3 class="text-white text-2xl md:text-4xl font-serif font-bold mb-2">Private Soirees</h3>
+                <p class="text-white/0 group-hover:text-white/100 transition-opacity duration-300 text-sm md:text-base hidden md:block">Exclusive rooftop parties, DJs, and cocktail bars.</p>
+            </div>
+        </div>
+        <div class="expand-card relative rounded-3xl overflow-hidden group">
+            <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=800" class="absolute inset-0 w-full h-full object-cover" alt="Concerts">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+                <h3 class="text-white text-2xl md:text-4xl font-serif font-bold mb-2">Live Concerts</h3>
+                <p class="text-white/0 group-hover:text-white/100 transition-opacity duration-300 text-sm md:text-base hidden md:block">Public events, artist management, and heavy AV.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kids" class="py-24 bg-white overflow-hidden rounded-[4rem]">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 relative">
+                <div class="absolute top-0 left-0 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob"></div>
+                <div class="absolute top-0 right-0 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-2000"></div>
+                <img src="https://images.unsplash.com/photo-1530143311090-0b39691811e5?q=80&w=1000" class="relative z-10 rounded-[3rem] shadow-2xl border-4 border-white transform rotate-3" alt="Kids Party">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-festive-magenta font-bold uppercase tracking-widest mb-2 bg-festive-magenta/10 inline-block px-4 py-1 rounded-full">The Magic Factory</h3>
+                <h2 class="text-4xl md:text-5xl font-serif mb-6 text-festive-dark">Unforgettable Kids' Birthdays</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">From Marvel Superheroes to Frozen Wonderlands. We design immersive worlds for children. We handle the sugar rushes, the games, and the safety.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-2xl flex items-center gap-3 border border-gray-100">
+                        <i class="fa-solid fa-wand-magic text-2xl text-festive-teal"></i>
+                        <span class="font-bold text-sm">Magicians & Clowns</span>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-2xl flex items-center gap-3 border border-gray-100">
+                        <i class="fa-solid fa-ice-cream text-2xl text-festive-teal"></i>
+                        <span class="font-bold text-sm">Live Cotton Candy</span>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-2xl flex items-center gap-3 border border-gray-100">
+                        <i class="fa-solid fa-shapes text-2xl text-festive-teal"></i>
+                        <span class="font-bold text-sm">Bouncy Castles</span>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-2xl flex items-center gap-3 border border-gray-100">
+                        <i class="fa-solid fa-mask text-2xl text-festive-teal"></i>
+                        <span class="font-bold text-sm">Custom Mascots</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-dark text-white text-center px-6">
+        <div class="max-w-4xl mx-auto">
+            <i class="fa-solid fa-ring text-4xl text-festive-gold mb-6"></i>
+            <h2 class="text-4xl md:text-5xl font-serif mb-6">Silver, Gold, and Diamond Jubilees</h2>
+            <p class="text-gray-400 text-lg mb-10 leading-relaxed">Honoring decades of love requires a sophisticated touch. We organize elegant sit-down dinners, family tribute videos, and nostalgic acoustic music setups perfect for older generations, while keeping the younger family members engaged.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="border border-white/20 px-6 py-2 rounded-full text-sm font-bold text-festive-gold">25th Anniversaries</span>
+                <span class="border border-white/20 px-6 py-2 rounded-full text-sm font-bold text-festive-gold">50th Anniversaries</span>
+                <span class="border border-white/20 px-6 py-2 rounded-full text-sm font-bold text-festive-gold">Vow Renewals</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif mb-4 text-festive-dark">The Entertainment Roster</h2>
+                <p class="text-gray-600">We have direct tie-ups with Bangladesh's top performers and artists.</p>
+            </div>
+
+            <div class="flex justify-center gap-3 mb-12 flex-wrap">
+                <button onclick="filterEnt('all')" class="ent-btn active bg-festive-teal text-white px-6 py-2 rounded-full font-bold shadow-md transition">All</button>
+                <button onclick="filterEnt('music')" class="ent-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-6 py-2 rounded-full font-bold transition">Live Bands & Singers</button>
+                <button onclick="filterEnt('dj')" class="ent-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-6 py-2 rounded-full font-bold transition">DJs & Sound</button>
+                <button onclick="filterEnt('special')" class="ent-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-6 py-2 rounded-full font-bold transition">Specialty Acts</button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="entGrid">
+                <div class="ent-card music relative group rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=400" class="w-full h-64 object-cover" alt="Band">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-center p-4">
+                        <p class="text-white font-bold">Acoustic Bands <br><span class="text-xs text-festive-gold">Pop & Rock</span></p>
+                    </div>
+                </div>
+                <div class="ent-card dj relative group rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=400" class="w-full h-64 object-cover" alt="DJ">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-center p-4">
+                        <p class="text-white font-bold">Club DJs <br><span class="text-xs text-festive-gold">EDM & Bollywood</span></p>
+                    </div>
+                </div>
+                <div class="ent-card special relative group rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1574519543152-7e04543b3d17?q=80&w=400" class="w-full h-64 object-cover" alt="Fire Spinner">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-center p-4">
+                        <p class="text-white font-bold">Fire Spinners <br><span class="text-xs text-festive-gold">Outdoor Action</span></p>
+                    </div>
+                </div>
+                <div class="ent-card music relative group rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1520637102912-2df5bbaca0b2?q=80&w=400" class="w-full h-64 object-cover" alt="Classical">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-center p-4">
+                        <p class="text-white font-bold">Classical Fusion <br><span class="text-xs text-festive-gold">Sitar & Tabla</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-festive-cream border-y border-festive-gold/20">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-serif mb-8 text-festive-dark">Not your average catering.</h2>
+            <div class="flex flex-wrap justify-center gap-8">
+                <div class="w-40 h-40 rounded-full border-4 border-white shadow-xl overflow-hidden relative group">
+                    <img src="https://images.unsplash.com/photo-1560053608-13721e0d69e8?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition" alt="Dessert">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center text-white font-bold">Waffle Bar</div>
+                </div>
+                <div class="w-40 h-40 rounded-full border-4 border-white shadow-xl overflow-hidden relative group">
+                    <img src="https://images.unsplash.com/photo-1513442542250-854d436a73f2?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition" alt="Drinks">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center text-white font-bold">Mocktails</div>
+                </div>
+                <div class="w-40 h-40 rounded-full border-4 border-white shadow-xl overflow-hidden relative group bg-festive-gold flex items-center justify-center text-center p-4">
+                    <p class="text-white font-bold leading-tight">Live Fuchka & Chotpoti Cart</p>
+                </div>
+                <div class="w-40 h-40 rounded-full border-4 border-white shadow-xl overflow-hidden relative group bg-festive-teal flex items-center justify-center text-center p-4">
+                    <p class="text-white font-bold leading-tight">Kebab BBQ Station</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="party-builder" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-festive-teal rounded-full mix-blend-multiply filter blur-[100px] opacity-20"></div>
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="bg-gray-50 rounded-[3rem] p-8 md:p-16 border border-gray-200 shadow-2xl">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-serif mb-4 text-festive-dark">Build Your Party</h2>
+                    <p class="text-gray-600">Select your base, add the fun stuff, and get an instant estimated cost (BDT).</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-12">
+                    <div class="md:w-1/2 space-y-6">
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-2">1. Base Party Package (includes basic decor & sound)</label>
+                            <select id="partyBase" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-festive-magenta">
+                                <option value="30000">Kids Birthday (Basic) - ৳30k</option>
+                                <option value="60000">Kids Birthday (Premium Theme) - ৳60k</option>
+                                <option value="80000">Anniversary Dinner (Elegant) - ৳80k</option>
+                                <option value="120000">Private Rooftop DJ Party - ৳120k</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-2">2. Guest Count Estimate</label>
+                            <input type="range" id="partyGuests" min="20" max="300" value="50" step="10" class="w-full accent-festive-magenta">
+                            <div class="text-right text-sm text-festive-magenta font-bold mt-1"><span id="guestCountLabel">50</span> Guests</div>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-2">3. Add the "Fun" Elements</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200 cursor-pointer hover:border-festive-magenta">
+                                    <span class="flex items-center gap-2"><input type="checkbox" class="party-addon accent-festive-magenta w-4 h-4" value="15000"> 360° Photo Booth</span>
+                                    <span class="text-sm text-gray-500">+৳15k</span>
+                                </label>
+                                <label class="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200 cursor-pointer hover:border-festive-magenta">
+                                    <span class="flex items-center gap-2"><input type="checkbox" class="party-addon accent-festive-magenta w-4 h-4" value="10000"> Magician / Illusionist</span>
+                                    <span class="text-sm text-gray-500">+৳10k</span>
+                                </label>
+                                <label class="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200 cursor-pointer hover:border-festive-magenta">
+                                    <span class="flex items-center gap-2"><input type="checkbox" class="party-addon accent-festive-magenta w-4 h-4" value="25000"> Live Acoustic Band</span>
+                                    <span class="text-sm text-gray-500">+৳25k</span>
+                                </label>
+                                <label class="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200 cursor-pointer hover:border-festive-magenta">
+                                    <span class="flex items-center gap-2"><input type="checkbox" class="party-addon accent-festive-magenta w-4 h-4" value="8000"> Live Fuchka Cart</span>
+                                    <span class="text-sm text-gray-500">+৳8k</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:w-1/2 bg-festive-dark text-white rounded-3xl p-8 flex flex-col justify-center items-center text-center shadow-xl">
+                        <i class="fa-solid fa-calculator text-4xl text-festive-gold mb-4"></i>
+                        <p class="text-gray-300 uppercase tracking-widest text-sm mb-2">Estimated Party Cost</p>
+                        <h3 class="text-5xl font-sans font-bold text-white mb-2">৳ <span id="partyTotal">45,000</span></h3>
+                        <p class="text-xs text-gray-400 mb-8">*Catering per head cost calculated roughly based on guest count.</p>
+                        
+                        <div class="w-full">
+                            <p class="text-left text-sm text-festive-gold font-bold mb-2 flex justify-between"><span>Vibe Meter:</span> <span id="vibeStatus">Chill</span></p>
+                            <div class="w-full bg-white/20 rounded-full h-3 mb-8">
+                                <div id="vibeBar" class="bg-gradient-to-r from-festive-teal to-festive-magenta h-3 rounded-full transition-all duration-500" style="width: 20%"></div>
+                            </div>
+                        </div>
+
+                        <button onclick="document.getElementById('social-form').scrollIntoView()" class="w-full bg-white text-festive-dark font-bold py-3 rounded-xl hover:bg-festive-magenta hover:text-white transition">Lock in this Vibe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-festive-cream overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-center mb-16 text-festive-dark">Captured Memories</h2>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+                <div class="polaroid w-64 transform -rotate-3">
+                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=400" class="w-full h-48 object-cover mb-4" alt="Testimonial">
+                    <p class="font-serif italic text-gray-700 text-sm text-center">"The neon theme was insane! Best 21st birthday ever."</p>
+                    <p class="text-center text-xs font-bold mt-2">- Rayaan</p>
+                </div>
+                <div class="polaroid w-64 transform rotate-6 translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=400" class="w-full h-48 object-cover mb-4" alt="Testimonial">
+                    <p class="font-serif italic text-gray-700 text-sm text-center">"My daughter actually cried tears of joy when she saw the Frozen stage."</p>
+                    <p class="text-center text-xs font-bold mt-2">- Mrs. Chowdhury</p>
+                </div>
+                <div class="polaroid w-64 transform -rotate-6">
+                    <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=400" class="w-full h-48 object-cover mb-4" alt="Testimonial">
+                    <p class="font-serif italic text-gray-700 text-sm text-center">"Perfect 50th anniversary arrangement for my parents."</p>
+                    <p class="text-center text-xs font-bold mt-2">- Anika T.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-center mb-12">Party FAQs</h2>
+            <div class="space-y-4">
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button class="social-faq-btn w-full text-left px-6 py-4 bg-gray-50 font-bold flex justify-between items-center focus:outline-none">
+                        <span>Do you organize parties at private residences?</span>
+                        <i class="fa-solid fa-chevron-down text-festive-magenta transition-transform duration-300"></i>
+                    </button>
+                    <div class="social-faq-content hidden px-6 py-4 text-gray-600 bg-white border-t border-gray-100">
+                        Absolutely. We can transform your backyard, rooftop, or living room into a fully themed event space without damaging your property.
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                    <button class="social-faq-btn w-full text-left px-6 py-4 bg-gray-50 font-bold flex justify-between items-center focus:outline-none">
+                        <span>Can you handle ticketing for public concerts?</span>
+                        <i class="fa-solid fa-chevron-down text-festive-magenta transition-transform duration-300"></i>
+                    </button>
+                    <div class="social-faq-content hidden px-6 py-4 text-gray-600 bg-white border-t border-gray-100">
+                        Yes, for large-scale concerts we provide end-to-end solutions including digital ticketing, security, crowd control barriers, and artist management.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="social-form" class="py-24 px-6 bg-festive-magenta relative overflow-hidden">
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-white rounded-full blur-[100px] opacity-20"></div>
+        <div class="max-w-4xl mx-auto bg-white rounded-[2rem] p-8 md:p-12 shadow-2xl relative z-10 flex flex-col md:flex-row gap-12 items-center">
+            <div class="md:w-1/2">
+                <h2 class="text-4xl font-serif mb-4 text-festive-dark">Let's throw a party.</h2>
+                <p class="text-gray-600 mb-6">Drop the details. We'll bring the confetti.</p>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                    <p class="font-bold text-festive-dark mb-2"><i class="fa-solid fa-clock text-festive-magenta mr-2"></i> Fast Turnaround</p>
+                    <p class="text-sm text-gray-500">For small parties, we can set up within 48 hours notice (subject to availability in Dhaka).</p>
+                </div>
+            </div>
+            <div class="md:w-1/2 w-full">
+                <form id="partyForm" class="space-y-4">
+                    <input type="text" required placeholder="Your Name" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-magenta">
+                    <input type="tel" required placeholder="Phone Number" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-magenta">
+                    <div class="grid grid-cols-2 gap-4">
+                        <select class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-magenta">
+                            <option>Birthday</option>
+                            <option>Anniversary</option>
+                            <option>Private DJ Party</option>
+                            <option>Concert/Public</option>
+                        </select>
+                        <input type="date" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-magenta text-gray-500">
+                    </div>
+                    <textarea rows="2" placeholder="Venue location & rough idea..." class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-festive-magenta"></textarea>
+                    <button type="submit" class="w-full bg-festive-dark text-white font-bold py-4 rounded-xl hover:bg-festive-magenta transition-colors shadow-lg">Start the Magic</button>
+                    <p id="partyFormSuccess" class="hidden text-festive-teal font-bold text-center mt-2">Awesome! Our team will call you shortly.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-festive-dark pt-16 pb-32 text-white/70">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12 mb-8">
+            <div class="col-span-1 md:col-span-2">
+                <h2 class="text-3xl font-serif text-festive-gold mb-4">Utsab Aura</h2>
+                <p class="max-w-sm">Elevating the standard of event management in Bangladesh. We bring your dreams to reality with precision and elegance.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="weddings.html" class="hover:text-festive-gold transition">Weddings</a></li>
+                    <li><a href="corporate.html" class="hover:text-festive-gold transition">Corporate</a></li>
+                    <li><a href="venues.html" class="hover:text-festive-gold transition">Venues</a></li>
+                    <li><a href="packages.html" class="hover:text-festive-gold transition">Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Social</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-magenta transition text-white"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-magenta transition text-white"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-festive-magenta transition text-white"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-sm">
+            <p>&copy; 2026 Utsab Aura Bangladesh. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Entertainment Roster Filter
+        function filterEnt(category) {
+            // Update Buttons
+            document.querySelectorAll('.ent-btn').forEach(btn => {
+                btn.className = "ent-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-6 py-2 rounded-full font-bold transition";
+            });
+            event.currentTarget.className = "ent-btn active bg-festive-teal text-white px-6 py-2 rounded-full font-bold shadow-md transition";
+
+            // Filter Cards
+            const cards = document.querySelectorAll('.ent-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 2. Party Builder Estimator
+        const partyBase = document.getElementById('partyBase');
+        const partyGuests = document.getElementById('partyGuests');
+        const guestCountLabel = document.getElementById('guestCountLabel');
+        const partyAddons = document.querySelectorAll('.party-addon');
+        const partyTotal = document.getElementById('partyTotal');
+        const vibeBar = document.getElementById('vibeBar');
+        const vibeStatus = document.getElementById('vibeStatus');
+
+        function calculatePartyBudget() {
+            let base = parseInt(partyBase.value);
+            let guests = parseInt(partyGuests.value);
+            guestCountLabel.innerText = guests;
+            
+            // Rough catering estimate per head (approx 800 BDT)
+            let catering = guests * 800;
+            let total = base + catering;
+            let addonsCount = 0;
+            
+            partyAddons.forEach(addon => {
+                if(addon.checked) {
+                    total += parseInt(addon.value);
+                    addonsCount++;
+                }
+            });
+            
+            partyTotal.innerText = total.toLocaleString('en-IN');
+
+            // Update Vibe Meter
+            let vibePercentage = 20 + (addonsCount * 20); // Max 100%
+            if(vibePercentage > 100) vibePercentage = 100;
+            vibeBar.style.width = vibePercentage + '%';
+
+            if(vibePercentage <= 40) {
+                vibeStatus.innerText = "Chill & Simple";
+                vibeBar.className = "bg-gradient-to-r from-blue-400 to-blue-600 h-3 rounded-full transition-all duration-500";
+            } else if (vibePercentage <= 80) {
+                vibeStatus.innerText = "Great Energy!";
+                vibeBar.className = "bg-gradient-to-r from-festive-teal to-festive-green h-3 rounded-full transition-all duration-500";
+            } else {
+                vibeStatus.innerText = "Absolutely Wild!";
+                vibeBar.className = "bg-gradient-to-r from-yellow-400 to-festive-magenta h-3 rounded-full transition-all duration-500";
+            }
+        }
+
+        partyBase.addEventListener('change', calculatePartyBudget);
+        partyGuests.addEventListener('input', calculatePartyBudget);
+        partyAddons.forEach(addon => addon.addEventListener('change', calculatePartyBudget));
+
+        // Initial calculation
+        calculatePartyBudget();
+
+        // 3. FAQ Accordion
+        const faqBtns = document.querySelectorAll('.social-faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                if(content.classList.contains('hidden')) {
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // 4. Form Submission Mock
+        document.getElementById('partyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Start the Magic';
+                btn.disabled = false;
+                this.reset();
+                document.getElementById('partyFormSuccess').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('partyFormSuccess').classList.add('hidden');
+                }, 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
